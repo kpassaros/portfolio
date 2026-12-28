@@ -41,7 +41,7 @@ window.DEMO = {
     },
     {
       "label": "Em andamento",
-      "hint": "chamados abertos",
+      "hint": "em atendimento",
       "agg": "count",
       "where": {
         "Status": "Em andamento"
