@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI Enablement Hub — demonstração</title>
+<link rel="stylesheet" href="../../shared/experiment.css">
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 16px}.tabs [aria-pressed=true]{background:var(--tint);border-color:var(--blue);font-weight:bold}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;min-width:0}
+.box h2{margin-bottom:12px}.field{margin-bottom:14px}input[type=text],textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:10px 12px;min-height:44px}
+textarea{min-height:230px;resize:vertical}input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Consolas,monospace;margin:0}.check{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px;font-weight:normal;margin:0}.check input{width:20px;height:20px;flex:none}
+.verdict{font-size:20px;font-weight:bold;margin-bottom:8px}.ok{color:var(--ok)}.warn{color:var(--warn)}ul{padding-left:20px;margin:8px 0 0}[hidden]{display:none!important}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <p class="overline">AI Enablement Hub · protótipo</p>
+  <h1>Classificar, contextualizar, revisar.</h1>
+  <p class="intro">Três exercícios do guia de adoção responsável. As regras são locais e explícitas: nenhum modelo de IA é chamado e nada do que você digita sai desta página.</p>
+  <div class="tabs" role="group" aria-label="Exercícios">
+    <button type="button" data-tab="risk" aria-pressed="true">1. Posso usar IA com isto?</button>
+    <button type="button" data-tab="prompt" aria-pressed="false">2. Montar o prompt</button>
+    <button type="button" data-tab="meeting" aria-pressed="false">3. Conferir uma reunião</button>
+  </div>
+
+  <section id="risk" class="cols">
+    <div class="box"><h2>O conteúdo inclui…</h2>
+      <label class="check"><input type="checkbox" value="secret">Senha, token ou chave de acesso</label>
+      <label class="check"><input type="checkbox" value="personal">Dados pessoais de clientes ou colegas</label>
+      <label class="check"><input type="checkbox" value="internal">Informação interna ainda não divulgada</label>
+      <label class="check"><input type="checkbox" value="decision">Uma decisão que afeta pessoas ou dinheiro</label>
+    </div>
+    <div class="box" role="status"><h2>Orientação</h2><p class="verdict" id="verdict"></p><ul id="advice"></ul></div>
+  </section>
+
+  <section id="prompt" class="cols" hidden>
+    <div class="box"><h2>Contexto do pedido</h2>
+      <div class="field"><label for="goal">Objetivo</label><input type="text" id="goal" value="Resumir a reunião semanal do projeto"></div>
+      <div class="field"><label for="context">Contexto</label><input type="text" id="context" placeholder="Quem vai ler e por quê?"></div>
+      <div class="field"><label for="shape">Formato</label><input type="text" id="shape" placeholder="Lista, tabela, até quantas linhas?"></div>
+      <div class="field"><label for="limits">Limites</label><input type="text" id="limits" placeholder="O que não pode ser inventado ou incluído?"></div>
+    </div>
+    <div class="box"><h2>Prompt montado</h2><pre id="built"></pre><p class="note" id="missing" role="status" style="margin-top:14px"></p></div>
+  </section>
+
+  <section id="meeting" class="cols" hidden>
+    <div class="box"><h2><label for="transcript" style="font-size:22px">Transcrição fictícia</label></h2>
+      <textarea id="transcript">Decisão: o relatório mensal sai toda primeira segunda-feira.
+Ação: Pessoa A revisa o dicionário de dados até 12/03.
+Ação: Pessoa B valida os filtros do painel.
+Ação: atualizar a documentação até 20/03.
+Pessoa C comentou que o painel ficou mais rápido.</textarea>
+      <p class="note">Edite as linhas. O exercício reconhece “Decisão:” e “Ação:”.</p></div>
+    <div class="box" role="status"><h2>Para revisão humana</h2><div id="review"></div></div>
+  </section>
+  <footer><b>Sem conexão real.</b> O protótipo demonstra o método do guia, não um assistente em produção.</footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const list = (items) => items.map((text) => Object.assign(document.createElement('li'), { textContent: text }));
+
+  function risk() {
+    const has = Object.fromEntries([...document.querySelectorAll('#risk input')].map((box) => [box.value, box.checked]));
+    const advice = [];
+    if (has.secret) advice.push('Retire a credencial. Se ela já foi colada em alguma ferramenta, troque-a.');
+    if (has.personal) advice.push('Anonimize nomes, contatos e documentos antes de usar.');
+    if (has.internal) advice.push('Use somente a ferramenta homologada pela empresa.');
+    if (has.decision) advice.push('A IA pode organizar opções. A decisão e o registro ficam com uma pessoa responsável.');
+    advice.push('Confira fatos, números e fontes antes de compartilhar.');
+    const [text, tone] = has.secret ? ['Não use com este conteúdo.', 'warn'] : has.personal || has.internal || has.decision ? ['Use com cuidados.', 'warn'] : ['Pode usar, com revisão.', 'ok'];
+    $('verdict').textContent = text;
+    $('verdict').className = `verdict ${tone}`;
+    $('advice').replaceChildren(...list(advice));
+  }
+
+  function prompt() {
+    const fields = [['goal', 'Objetivo'], ['context', 'Contexto'], ['shape', 'Formato'], ['limits', 'Limites']];
+    const filled = fields.filter(([id]) => $(id).value.trim());
+    const missing = fields.filter(([id]) => !$(id).value.trim()).map(([, name]) => name.toLowerCase());
+    $('built').textContent = [...filled.map(([id, name]) => `${name}: ${$(id).value.trim()}`), 'Se faltar informação, pergunte em vez de supor.'].join('\n');
+    $('missing').textContent = missing.length ? `Falta definir: ${missing.join(', ')}.` : 'Pedido completo. Revise a resposta antes de usar.';
+  }
+
+  function meeting() {
+    const lines = $('transcript').value.split('\n').map((line) => line.trim());
+    const pick = (prefix) => lines.filter((line) => line.toLowerCase().startsWith(prefix)).map((line) => line.slice(prefix.length).trim());
+    const actions = pick('ação:').map((text) => {
+      const gaps = [!/^pessoa\s/i.test(text) && 'sem responsável', !/\d{1,2}\/\d{1,2}/.test(text) && 'sem prazo'].filter(Boolean);
+      return gaps.length ? `${text} (${gaps.join(' e ')}: confirmar)` : text;
+    });
+    const block = (title, items) => {
+      const heading = Object.assign(document.createElement('b'), { textContent: `${title} (${items.length})` });
+      const ul = document.createElement('ul');
+      ul.style.marginBottom = '16px';
+      ul.append(...list(items.length ? items : ['Nada identificado.']));
+      return [heading, ul];
+    };
+    $('review').replaceChildren(...block('Decisões', pick('decisão:')), ...block('Ações', actions));
+  }
+
+  function notify() {
+    if (parent !== window) parent.postMessage({ type: 'portfolio-lab-ready', height: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
+  }
+  document.querySelectorAll('[data-tab]').forEach((tab) => tab.addEventListener('click', () => {
+    document.querySelectorAll('[data-tab]').forEach((other) => {
+      other.setAttribute('aria-pressed', String(other === tab));
+      $(other.dataset.tab).hidden = other !== tab;
+    });
+    notify();
+  }));
+  $('risk').addEventListener('change', risk);
+  $('prompt').addEventListener('input', prompt);
+  $('meeting').addEventListener('input', meeting);
+  addEventListener('message', (event) => {
+    if (event.source !== parent || event.data?.type !== 'portfolio-lab-theme') return;
+    document.documentElement.dataset.theme = event.data.theme === 'light' ? 'light' : 'dark';
+    notify();
+  });
+  new ResizeObserver(notify).observe(document.body);
+  risk(); prompt(); meeting(); notify();
+})();
+</script>
+</body>
+</html>

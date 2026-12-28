@@ -7,7 +7,7 @@ year: 2026
 status: Concluído
 featured: true
 publish: true
-cover: projects/cashflow-intelligence/cover.png
+cover: projects/cashflow-intelligence/cover.webp
 technologies: [DataStudio, Google Sheets, Google Apps Script, SQL, HTML]
 problem: Informações financeiras distribuídas em fontes com estruturas, nomenclaturas e granularidades diferentes dificultavam a consolidação confiável.
 role: Arquitetura do processo, desenvolvimento do pipeline, regras de qualidade, conciliação, modelo analítico e componentes visuais.

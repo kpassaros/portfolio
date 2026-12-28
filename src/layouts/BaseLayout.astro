@@ -2,10 +2,21 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
-interface Props { title: string; description?: string; active?: string }
-const { title, description='Portfólio de Dados, BI e Transformação Digital de Kaíque Passaros', active='' } = Astro.props;
+interface Props { title: string; description?: string; active?: string; image?: string; type?: 'website' | 'article' }
+const { title, description='Portfólio de Dados, BI e Transformação Digital de Kaíque Passaros', active='', image='assets/brand/social-card.png', type='website' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const isHome = active === 'inicio';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const socialImage = new URL(`${base}${image}`, Astro.site).href;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Kaíque Passaros',
+  jobTitle: 'Especialista de Transformação Digital',
+  url: new URL(base, Astro.site).href,
+  sameAs: ['https://github.com/kpassaros', 'https://www.linkedin.com/in/kaiquepassaros/'],
+  knowsAbout: ['Business Intelligence', 'Análise de dados', 'Engenharia de dados', 'Automação de processos']
+};
 ---
 <!doctype html>
 <html lang="pt-BR" data-theme="dark">
@@ -17,8 +28,21 @@ const isHome = active === 'inicio';
   <link rel="icon" href={`${base}assets/brand/favicon-32.png`}/>
   {isHome && <link rel="preload" href={`${base}assets/loading/origami-bird-transparent.webm`} as="video" type="video/webm"/>}
   {isHome && <link rel="preload" href={`${base}assets/character/character-loop.webm`} as="video" type="video/webm"/>}
+  <link rel="apple-touch-icon" href={`${base}assets/brand/apple-touch-icon.png`}/>
+  <link rel="canonical" href={canonical}/>
+  <link rel="sitemap" href={`${base}sitemap.xml`}/>
+  <meta property="og:type" content={type}/>
+  <meta property="og:site_name" content="Kaíque Passaros"/>
+  <meta property="og:locale" content="pt_BR"/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={canonical}/>
+  <meta property="og:image" content={socialImage}/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <title>{title}</title>
+  {isHome && <script is:inline type="application/ld+json" set:html={JSON.stringify(person)}/>}
   <script is:inline>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')||'dark'}catch{}</script>
+  {isHome && <script is:inline>try{if(sessionStorage.getItem('portfolio-intro'))document.documentElement.classList.add('skip-intro')}catch{}</script>}
 </head>
 <body data-page={active} class:list={[isHome && 'loader-active', isHome && 'home-loading']}>
   {isHome ? (
@@ -28,6 +52,7 @@ const isHome = active === 'inicio';
         <source src={`${base}assets/loading/origami-bird-transparent.webm`} type="video/webm"/>
       </video>
       <img class="approved-loader-static" src={`${base}assets/brand/brand-mark.png`} alt=""/>
+      <button class="loader-skip" type="button">Pular introdução</button>
     </div>
   ) : (
     <canvas id="starfield" aria-hidden="true"></canvas>

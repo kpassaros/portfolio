@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Production Performance Intelligence — demonstração</title>
+<link rel="stylesheet" href="../../shared/dashboard.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow" id="eyebrow"></p>
+  <h1 id="title"></h1>
+  <p class="note">Registros, pessoas, unidades e indicadores são 100% fictícios.</p>
+  <div class="views" id="views" role="group" aria-label="Visões"></div>
+  <div class="filters" id="filters"></div>
+  <h2 id="question"></h2>
+  <p class="note" id="count" role="status"></p>
+  <section class="kpis" id="kpis" aria-label="Indicadores" style="margin-top:12px"></section>
+  <p class="empty" id="empty" hidden>Nenhum registro atende aos filtros. Limpe um deles para continuar.</p>
+  <div class="panels" id="charts">
+    <section class="panel"><h2 id="chart1-title"></h2><p class="note">Clique em uma barra para filtrar.</p><div class="bars" id="chart1"></div></section>
+    <section class="panel"><h2 id="chart2-title"></h2><p class="note">Clique em uma barra para filtrar.</p><div class="bars" id="chart2"></div></section>
+    <section class="panel wide"><h2 id="months-title"></h2><div class="months" id="months"></div></section>
+  </div>
+  <section id="table"><div class="table-wrap" tabindex="0" role="region" aria-label="Base analítica, com rolagem"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></section>
+</main>
+<script src="data.js"></script>
+<script src="config.js"></script>
+<script src="../../shared/dashboard.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Adicionar um projeto — arquitetura Astro vigente
 
-Este guia substitui as instruções de edição de `content/projects/` e `project.json` da implementação anterior. Essa estrutura ainda existe como legado no repositório; não é a fonte das Content Collections publicadas.
+Os cases ficam em `src/content/`. Estudos não publicados ficam em `archive/estudos/`.
 
 ## Onde editar
 
@@ -28,11 +28,15 @@ Campos de projeto: `kind: project`, `projectType`, `problem`, `role`, `solution`
 - `links[].url` é uma URL completa. `primary` escolhe a ênfase do botão.
 - `technologies` descreve tecnologias realmente utilizadas, não ferramentas desejadas.
 
-Não adicionar `id`, `slug`, `demo`, `repository`, `dataNature` ou `disclosure` como se fossem campos do schema atual. Metadados novos exigem decisão e atualização do contrato.
+- `demo` (opcional) aponta para `projects/SEU-SLUG/demo/index.html` ou `labs/SEU-SLUG/demo/index.html`. Não crie `index.html` direto em `public/labs/SEU-SLUG/`: ele substitui a página do case.
+
+Não adicionar `id`, `slug`, `repository`, `dataNature` ou `disclosure` como se fossem campos do schema atual. Metadados novos exigem decisão e atualização do contrato.
 
 ## 3. Adicionar imagens e demonstração
 
 Use imagens sem dados sensíveis. Capas 16:9 funcionam no card atual; preserve a proporção de capturas completas.
+
+Demonstrações locais rodam em um iframe isolado, sem rede. Painéis de BI podem reutilizar `public/projects/shared/dashboard.js`: basta criar `config.js` e `data.js`, como em `public/projects/operations-command-center/demo/`.
 
 O layout vigente renderiza `iframe` por URL externa e imagens por `fallback`. Para uma aplicação independente, a opção de menor acoplamento é usar capturas e botões externos. Um iframe precisa de revisão de permissões, comportamento de scroll e alternativa externa. O campo `fallback` de um iframe não cria sozinho uma detecção de falha no layout atual.
 

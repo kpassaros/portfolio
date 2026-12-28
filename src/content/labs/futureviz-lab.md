@@ -6,7 +6,7 @@ year: 2026
 status: Em construção
 featured: false
 publish: true
-cover: labs/futureviz-lab/cover.png
+cover: labs/futureviz-lab/cover.webp
 technologies: [HTML, CSS, JavaScript, JSON Schema, DAX, Handlebars]
 maturity: Protótipo conceitual
 hypothesis: Um schema canônico pode sincronizar canvas, propriedades, prévia e geradores de código sem duplicar o componente.

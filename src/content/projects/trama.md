@@ -5,7 +5,7 @@ projectType: Produto Digital & Conhecimento
 summary: Um portal de estudo e consulta que conecta trilhas de tecnologia, exemplos explicados e referências oficiais — da primeira ideia à aplicação.
 year: 2026
 status: Publicado
-featured: false
+featured: true
 publish: true
 cover: projects/trama/desktop-dark.webp
 locale: pt-BR

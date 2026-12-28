@@ -10,6 +10,7 @@ const embedSchema = z.object({
   aspectRatio: z.string().default('16/9'),
   sandbox: z.array(z.string()).default([])
 });
+const demoSchema = (root: string) => z.string().regex(new RegExp(`^${root}/[a-z0-9-]+/demo/index\\.html$`)).optional();
 const baseSchema = z.object({
   title: z.string(),
   summary: z.string(),
@@ -27,6 +28,7 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
   schema: baseSchema.extend({
     kind: z.literal('project'),
+    demo: demoSchema('projects'),
     projectType: z.string(),
     problem: z.string(),
     role: z.string(),
@@ -42,7 +44,7 @@ const labs = defineCollection({
   schema: baseSchema.extend({
     kind: z.literal('lab'),
     maturity: z.string(),
-    demo: z.string().regex(/^labs\/[a-z0-9-]+\/demo\/index\.html$/).optional(),
+    demo: demoSchema('labs'),
     hypothesis: z.string(),
     experiments: z.array(z.string()),
     evidence: z.array(z.string()).default([]),

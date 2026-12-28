@@ -6,24 +6,26 @@ year: 2026
 status: Experimental
 featured: false
 publish: true
-cover: labs/hubspot-sync/cover.png
+cover: labs/hubspot-sync/cover.svg
 technologies:
   - Modelagem CRM (conceito)
-  - Python
-  - REST API
+  - Paginação de API (conceito)
+  - HTML
+  - CSS
+  - JavaScript
   - JSONL
-maturity: Experimento sintético com fixtures locais
+maturity: Experimento sintético no navegador
 hypothesis: A persistência de estados por cursor e a escrita intermediária em JSONL garantem recuperação rápida de falhas sem duplicar chamadas nem estourar rate limits?
 experiments:
   - Paginação orientada por cursor com gravação de checkpoint
   - Estratégia de backoff exponencial e contenção de rate limits
-  - Validação de integridade do payload por hashing incremental
+  - Conferência de cada página por impressão digital do conteúdo
 evidence:
-  - Prévia simulada e calculada localmente no portfólio
-  - Recuperação completa de lote interrompido sem reprocessar páginas anteriores
+  - Prévia executável incorporada ao portfólio, com contagem de chamadas
+  - No cenário de interrupção, a leitura retoma do cursor gravado sem pedir de novo as páginas anteriores
 currentState:
-  - Cenários de extração simulados sobre fixtures sintéticas
-  - Pipeline de execução e log de acompanhamento em tempo real
+  - Três cenários controlados, sem falha, com limite de requisições e com interrupção
+  - Pipeline de seis etapas e log acompanhado
   - Nenhuma conexão direta ou credencial real do HubSpot exposta
 unsupportedCapabilities:
   - Autenticação OAuth/Bearer em tempo real via navegador
@@ -31,14 +33,14 @@ unsupportedCapabilities:
   - Carga operacional direta sobre o CRM de produção
 limitations:
   - Não consome cotas nem endpoints ao vivo do provedor
-  - Limites e tempos de resposta calibrados para o teste estático
-  - Persistência de checkpoint restrita ao escopo da sessão local
+  - As esperas são calculadas e registradas no log, não aguardadas de verdade
+  - Checkpoint mantido em memória, somente durante a visita
 nextTests:
   - Implementação de dead-letter queue para payloads malformados
   - Validação cruzada com contratos OpenAPI oficiais do fornecedor
   - Testes com esquemas customizados de entidades associadas
 links: []
-demo: labs/hubspot-integracao/demo/index.html
+demo: labs/hubspot-sync/demo/index.html
 locale: pt-BR
 ---
 

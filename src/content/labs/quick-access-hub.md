@@ -6,17 +6,17 @@ year: 2026
 status: Experimental
 featured: false
 publish: true
-cover: labs/quick-access-hub/cover.png
+cover: labs/quick-access-hub/cover.webp
 technologies:
   - Notion
   - HTML
   - CSS
   - JavaScript
-  - JSON
+  - Modelagem de catálogo
 maturity: Protótipo funcional navegável
 hypothesis: Incorporar uma interface web leve com busca e filtragem dinâmica dentro de páginas do Notion reduz o tempo de localização de serviços internos?
 experiments:
-  - Microportal autocontido consumindo catálogo dinâmico em JSON
+  - Microportal autocontido com catálogo de serviços pesquisável
   - Preservação da governança e permissões nativas do workspace
   - Adaptação responsiva e suporte a dark mode nativo dentro de iframes
 evidence:
@@ -32,7 +32,7 @@ unsupportedCapabilities:
   - Persistência de preferências de usuário fora do navegador
 limitations:
   - Dependência do suporte a iframes/embeds da plataforma hospedeira
-  - Atualização do catálogo demanda ajuste no arquivo estruturado de dados
+  - Nesta demonstração, o catálogo fica no próprio HTML e muda por edição do arquivo
   - Redirecionamento restrito aos links configurados
 nextTests:
   - Geração automatizada do manifesto de serviços via pipeline CI
