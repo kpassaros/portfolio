@@ -8,7 +8,7 @@
       "Levantamento de requisitos e tradução de necessidades em indicadores e painéis",
       "Modelagem de dados e dashboards em Web, Databricks, Power BI e Qlik",
       "Tratamento, integração e validação de fontes com Python, Fabric, Postman e Power Query",
-      "Criação do Modus Datum, ferramenta que reúne tarefas, arquitetura, protótipos, apresentações e códigos de cada demanda"
+      "Criação do Baldrame, ferramenta que reúne tarefas, arquitetura, protótipos, apresentações e códigos de cada demanda"
     ],
     "en": {
       "period": "Oct 2026 – present",
@@ -19,7 +19,7 @@
         "Requirements gathering, translating needs into metrics and dashboards",
         "Data modeling and dashboards on Web, Databricks, Power BI and Qlik",
         "Data preparation, integration and validation with Python, Fabric, Postman and Power Query",
-        "Creator of Modus Datum, a tool that brings together the tasks, architecture, prototypes, presentations and code of each request"
+        "Creator of Baldrame, a tool that brings together the tasks, architecture, prototypes, presentations and code of each request"
       ]
     }
   },
