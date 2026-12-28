@@ -4,6 +4,7 @@ title: Baldrame
 projectType: Produto Digital & Dados
 summary: Um espaço de trabalho para projetos de dados, com prazos, gargalos, entregas e protótipos no mesmo lugar.
 year: 2026
+publishedAt: 2026-12-28
 status: Aplicação privada
 featured: false
 publish: true

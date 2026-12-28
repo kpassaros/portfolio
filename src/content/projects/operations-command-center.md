@@ -4,6 +4,7 @@ title: Operations Command Center
 projectType: Projeto de Dados & BI
 summary: Visão executiva da operação de Tecnologia que mostra como a capacidade se divide entre sustentar, melhorar e mudar.
 year: 2026
+publishedAt: 2026-12-28
 status: Estudo de caso
 featured: false
 publish: true

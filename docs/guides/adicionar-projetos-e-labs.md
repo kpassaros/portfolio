@@ -20,9 +20,10 @@ Use `src/content/projects/prisma-central.md` ou outro case da mesma coleção co
 
 Campos comuns: `title`, `summary`, `year`, `status`, `featured`, `publish`, `cover`, `technologies`, `links` e `locale` (opcional; padrão `pt-BR`).
 
-Campos de projeto: `kind: project`, `projectType`, `problem`, `role`, `solution`, `results`, `architecture` e `embeds`.
+Campos de projeto: `kind: project`, `publishedAt`, `projectType`, `problem`, `role`, `solution`, `results`, `architecture` e `embeds`.
 
 - `publish: true` inclui o case nas rotas e no catálogo.
+- `publishedAt` (AAAA-MM-DD) é o dia em que o case entrou no portfólio. Aparece no card e ordena o catálogo.
 - `featured: true` o inclui nos destaques da Home; só marcar após decisão explícita.
 - `cover` e `embeds[].fallback` usam caminhos relativos a `public/`, sem `/` inicial.
 - `links[].url` é uma URL completa. `primary` escolhe a ênfase do botão.

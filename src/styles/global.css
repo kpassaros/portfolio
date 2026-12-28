@@ -215,6 +215,9 @@ body.home-loading > #site-footer{opacity:0!important}
 .catalog-count{display:flex;align-items:baseline;gap:8px;color:var(--muted)}
 .catalog-count strong{font:700 30px/1 Consolas,monospace;color:var(--accent)}
 .catalog-count span{font-size:13px}
+.project-meta time{white-space:nowrap}
+.sort-box{display:grid;gap:6px;margin-right:auto;color:var(--muted);font-size:12px}
+.sort-box select{height:46px;min-width:190px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
 #catalog-filters{margin-bottom:30px}
 .project-card[hidden]{display:none!important}
 

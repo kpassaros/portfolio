@@ -4,6 +4,7 @@ title: Production Performance Intelligence
 projectType: Projeto de Dados & BI
 summary: Painel de produção que conecta volume, rendimento, perdas, lead time e risco por linha e produto.
 year: 2026
+publishedAt: 2026-12-28
 status: Estudo de caso
 featured: false
 publish: true

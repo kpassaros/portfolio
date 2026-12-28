@@ -4,6 +4,7 @@ title: Central de Chamados & SLA
 projectType: Automação & Dados
 summary: Leitura única de volume, prazo e recorrência para uma central de solicitações internas, com demonstração interativa.
 year: 2026
+publishedAt: 2026-12-28
 status: Estudo de caso
 featured: false
 publish: true

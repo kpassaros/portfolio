@@ -4,6 +4,7 @@ title: Prisma Central
 projectType: Projeto de Dados & Engenharia
 summary: Três fontes sintéticas, um pipeline reproduzível e uma leitura rastreável de qualidade cadastral e conciliação.
 year: 2026
+publishedAt: 2026-10-07
 status: Publicado
 featured: true
 publish: true
