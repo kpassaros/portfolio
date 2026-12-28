@@ -16,7 +16,7 @@ Material que não faz parte do site, guardado porque só existia aqui. Nada dest
 | `nexus-ai` | Trocar números fixos da demo por um cenário explicado |
 | `documentation-hub` | Escrever o case; a demo de busca já funciona |
 | `product-360-commercial` | Construir o gerador de materiais que o texto descreve |
-| `commercial-performance-governance` | Decidir se vira case; a divulgação dos volumes foi liberada em 28/12/2026 |
+| `commercial-performance-governance` | Nada: virou o case `governanca-comercial`; o total de linhas do histórico ficou de fora |
 | `html-visual-powerbi` | Avaliar se entra na FutureViz, que cobre o mesmo tema |
 | `geocoding-intelligence`, `power-bi-notion-api` | Desenvolver; hoje só há capa e descrição |
 | `ai-enablement-hub`, `quick-access-hub` | Nada: a versão atual está publicada em Labs |

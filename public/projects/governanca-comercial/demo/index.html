@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Governança de Metas Comerciais — demonstração</title>
+<link rel="stylesheet" href="../../shared/dashboard.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow">Validação · versão · conciliação</p>
+  <h1>Governança de Metas Comerciais</h1>
+  <p class="note">Unidades, marcas, metas e vendas são 100% fictícias. As tabelas são o resultado real de cada consulta em um MySQL 8.</p>
+  <div class="views" id="views" role="group" aria-label="Etapas"></div>
+  <h2 id="question"></h2>
+  <p class="note" id="answer"></p>
+  <div class="filters" id="load-box"><label>Carga<select id="load"></select></label></div>
+  <section class="kpis" id="kpis" aria-label="Destino das linhas da carga"></section>
+  <div class="panels">
+    <section class="panel"><h2>Consulta</h2><p class="note" id="file"></p><pre id="sql" tabindex="0" role="region" aria-label="Código SQL, com rolagem"></pre></section>
+    <section class="panel"><h2 id="result-title"></h2><p class="note" id="count" role="status"></p><div class="table-wrap" id="table" tabindex="0" role="region" aria-label="Resultado da consulta, com rolagem"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></section>
+  </div>
+</main>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

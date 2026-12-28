@@ -83,3 +83,20 @@
 
 .project-case .case-section > h3 { margin-block:32px 16px; }
 .project-case .case-section > .catalog-note + .case-prose { margin-block-start:24px; }
+
+.project-case .case-prose pre {
+  padding: 18px 20px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: 14px/1.65 Consolas, Menlo, monospace;
+}
+
+.project-case .case-prose pre code {
+  font: inherit;
+}
+
+.project-case .case-prose pre:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}

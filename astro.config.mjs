@@ -11,6 +11,7 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://kpassaros.github.io',
   base,
   trailingSlash: 'always',
+  markdown: { shikiConfig: { theme: 'github-dark-default' } },
   // Lab consolidado: o link antigo continua funcionando.
   redirects: { '/labs/medicator-sync': `${base.replace(/\/$/, '')}/labs/medicator-integracao/` }
 });
