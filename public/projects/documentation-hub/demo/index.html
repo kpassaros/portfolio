@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Documentation Hub — demonstração</title>
+<link rel="stylesheet" href="../../shared/dashboard.css">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow">Campos · KPIs · regras · linhagem</p>
+  <h1>Documentation Hub</h1>
+  <p class="note">Documentação da base financeira do CashFlow Intelligence, 100% fictícia.</p>
+  <label class="search">Buscar campo, KPI, regra ou tabela<input id="search" type="search" placeholder="Ex.: atraso, valor_previsto, duplicados" autocomplete="off"></label>
+  <div class="views" id="kinds" role="group" aria-label="Tipo de item"></div>
+  <p class="note" id="count" role="status"></p>
+  <div class="hub">
+    <ul class="items" id="items"></ul>
+    <section class="panel detail" id="detail" aria-labelledby="detail-title"></section>
+  </div>
+  <p class="empty" id="empty" hidden>Nada encontrado. <button type="button" id="clear">Limpar busca</button></p>
+</main>
+<script src="catalog.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>
