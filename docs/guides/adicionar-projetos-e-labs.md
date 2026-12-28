@@ -26,6 +26,8 @@ Campos de projeto: `kind: project`, `projectType`, `problem`, `role`, `solution`
 - `featured: true` o inclui nos destaques da Home; só marcar após decisão explícita.
 - `cover` e `embeds[].fallback` usam caminhos relativos a `public/`, sem `/` inicial.
 - `links[].url` é uma URL completa. `primary` escolhe a ênfase do botão.
+- `embeds[].caption` (opcional) mostra uma legenda abaixo da imagem.
+- `technologies: []` e `architecture: []` escondem as seções Stack e Arquitetura. Use quando o case não puder expor a construção do produto.
 - `technologies` descreve tecnologias realmente utilizadas, não ferramentas desejadas.
 
 - `demo` (opcional) aponta para `projects/SEU-SLUG/demo/index.html` ou `labs/SEU-SLUG/demo/index.html`. Não crie `index.html` direto em `public/labs/SEU-SLUG/`: ele substitui a página do case.

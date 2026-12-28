@@ -54,6 +54,26 @@
   margin-block-start: 24px;
 }
 
+.project-case .case-figure {
+  margin: 0;
+}
+
+.project-case .case-figure + .case-figure {
+  margin-block-start: 40px;
+}
+
+.project-case .case-figure img {
+  display: block;
+  height: auto;
+}
+
+.project-case .case-figure figcaption {
+  margin-block-start: 12px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
 @media (max-width: 760px) {
   .project-case .automation-grid + .case-prose,
   .project-case .case-prose > h2:not(:first-child) {
