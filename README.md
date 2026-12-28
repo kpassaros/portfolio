@@ -60,6 +60,7 @@ A existência do código do formulário não comprova entrega de mensagens. O fl
 | **CashFlow Intelligence** | Consolidação financeira, tratamento, conciliação e dashboard DataStudio com demonstração sintética | [Case](https://kpassaros.github.io/portfolio/projects/cashflow-intelligence/) |
 | **FutureViz Components** | Biblioteca de componentes e contratos para experiências de BI e web | [Case](https://kpassaros.github.io/portfolio/projects/futureviz-components/) · [Aplicação](https://kpassaros.github.io/futureviz-bi-components/index.html) |
 | **Prisma Central** | Engenharia de dados, qualidade cadastral e conciliação explicável entre ERP Core, CRM e Omnichannel sintéticos | [Demo](https://kpassaros.github.io/prisma-central/) · [Código](https://github.com/kpassaros/prisma-central) |
+| **Atrasos Aéreos** | Pipeline em SQL e PySpark preparado para Databricks, com 336 mil voos reais de base pública | [Case](https://kpassaros.github.io/portfolio/projects/atrasos-aereos/) · [Código](kits/atrasos-aereos/) |
 | **Trama** | Portal de estudo e consulta com trilhas, exemplos explicados e referências oficiais | [Case](https://kpassaros.github.io/portfolio/projects/trama/) · [Aplicação](https://kpassaros.github.io/trama/) |
 | **Bancada Criativa** | App privado de aulas, valores, fechamentos e loja para uma rotina artística, em capturas com dados fictícios | [Case](https://kpassaros.github.io/portfolio/projects/bancada-criativa/) |
 | **Baldrame** | App privado de acompanhamento de projetos de dados, em capturas com dados fictícios | [Case](https://kpassaros.github.io/portfolio/projects/baldrame/) |
@@ -120,7 +121,7 @@ portfolio/
 │   ├── pages/                  # Rotas Astro
 │   └── styles/                 # Identidade visual compartilhada
 ├── scripts/audit.mjs            # Auditoria mínima de conteúdo
-├── kits/                        # Bases fictícias e medidas para reproduzir os cases
+├── kits/                        # Bases, pipelines e medidas para reproduzir os cases
 ├── archive/                     # Material histórico, fora do build
 ├── .claude/agents/              # Agentes de apoio: ux, designer, fullstack e coordenador
 ├── docs/                        # Decisões, revisão e assets do README

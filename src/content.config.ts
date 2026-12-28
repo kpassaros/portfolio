@@ -22,6 +22,8 @@ const baseSchema = z.object({
   cover: z.string(),
   technologies: z.array(z.string()).default([]),
   links: z.array(linkSchema).default([]),
+  // Aviso acima da demonstração, para quando os dados não são fictícios.
+  demoNote: z.string().optional(),
   locale: z.enum(['pt-BR', 'en-US']).default('pt-BR')
 });
 

@@ -32,6 +32,7 @@ Campos de projeto: `kind: project`, `publishedAt`, `projectType`, `problem`, `ro
 - `technologies` descreve tecnologias realmente utilizadas, não ferramentas desejadas.
 
 - `demo` (opcional) aponta para `projects/SEU-SLUG/demo/index.html` ou `labs/SEU-SLUG/demo/index.html`. Não crie `index.html` direto em `public/labs/SEU-SLUG/`: ele substitui a página do case.
+- `demoNote` (opcional) troca o aviso acima da demonstração. Use só quando os dados não forem fictícios, e diga de onde vêm.
 
 Não adicionar `id`, `slug`, `repository`, `dataNature` ou `disclosure` como se fossem campos do schema atual. Metadados novos exigem decisão e atualização do contrato.
 
