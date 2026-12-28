@@ -7,6 +7,7 @@ const embedSchema = z.object({
   title: z.string(),
   url: z.string().url().optional(),
   fallback: z.string().optional(),
+  caption: z.string().optional(),
   aspectRatio: z.string().default('16/9'),
   sandbox: z.array(z.string()).default([])
 });
