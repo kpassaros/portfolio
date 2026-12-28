@@ -4,6 +4,7 @@ title: FutureViz Components
 projectType: Biblioteca open source para BI
 summary: Biblioteca multiplataforma com 36 componentes reutilizáveis e códigos completos para Power BI, DataStudio e WebDev.
 year: 2026
+publishedAt: 2026-09-25
 status: Publicado
 featured: true
 publish: true

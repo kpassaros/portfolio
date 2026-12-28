@@ -30,6 +30,8 @@ const projects = defineCollection({
   schema: baseSchema.extend({
     kind: z.literal('project'),
     demo: demoSchema('projects'),
+    // Data em que o case entrou no portfólio, não a do lançamento do produto.
+    publishedAt: z.coerce.date(),
     projectType: z.string(),
     problem: z.string(),
     role: z.string(),

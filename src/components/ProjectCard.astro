@@ -3,12 +3,15 @@ interface Props { entry: any; collection: 'projects'|'labs' }
 const { entry, collection } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const data = entry.data;
+const published = data.publishedAt as Date | undefined;
+const isoDate = published?.toISOString().slice(0, 10);
+const dateLabel = published?.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).replaceAll(' de ', ' ').replace('.', '');
 const href = `${base}${collection}/${entry.id}/`;
 ---
-<article class="project-card" data-search={`${data.title} ${data.summary} ${data.projectType ?? ''} ${data.status} ${data.technologies.join(' ')}`.toLowerCase()} data-filters={`${data.projectType ?? ''} ${data.status} ${data.technologies.join(' ')}`.toLowerCase()}>
+<article class="project-card" data-search={`${data.title} ${data.summary} ${data.projectType ?? ''} ${data.status} ${data.technologies.join(' ')}`.toLowerCase()} data-filters={`${data.projectType ?? ''} ${data.status} ${data.technologies.join(' ')}`.toLowerCase()} data-published={isoDate} data-featured={String(data.featured)} data-title={data.title}>
   <div class="project-cover"><img src={`${base}${data.cover}`} alt="" width="1200" height="675" loading="lazy" decoding="async" /></div>
   <div class="project-summary">
-    <div class="project-meta"><span>{collection === 'labs' ? 'Labs' : data.projectType} • {data.year}</span><span class="status-badge" data-status={data.status}>{data.status}</span></div>
+    <div class="project-meta"><span>{collection === 'labs' ? 'Labs' : data.projectType} • {published ? <time datetime={isoDate} title="Data de publicação no portfólio">{dateLabel}</time> : data.year}</span><span class="status-badge" data-status={data.status}>{data.status}</span></div>
     <h2>{data.title}</h2><p>{data.summary}</p>
     <div class="card-actions single"><a class="project-link" href={href} aria-label={`${collection === 'labs' ? 'Ver experimento' : 'Ver case completo'}: ${data.title}`}>{collection === 'labs' ? 'Ver experimento' : 'Ver case completo'} <span>→</span></a></div>
   </div>

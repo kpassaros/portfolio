@@ -54,6 +54,18 @@
         qa('[data-filter]',filterBar||document).forEach(item=>{item.classList.toggle('active',item===button);item.setAttribute('aria-pressed',String(item===button))});
         applyCatalogFilters();
       }));
+      const sort=q('#catalog-sort'),list=q('#catalog-list');
+      if(sort&&list){
+        const byFeatured=(a,b)=>(b.dataset.featured==='true')-(a.dataset.featured==='true');
+        const byTitle=(a,b)=>a.dataset.title.localeCompare(b.dataset.title,'pt-BR');
+        const byDate=(a,b)=>b.dataset.published.localeCompare(a.dataset.published);
+        const orders={
+          recent:(a,b)=>byDate(a,b)||byFeatured(a,b)||byTitle(a,b),
+          oldest:(a,b)=>byDate(b,a)||byFeatured(a,b)||byTitle(a,b),
+          featured:(a,b)=>byFeatured(a,b)||byDate(a,b)||byTitle(a,b)
+        };
+        sort.addEventListener('change',()=>list.append(...qa('.project-card',list).sort(orders[sort.value])));
+      }
       applyCatalogFilters();
     }
     qa('.case-index a').forEach(a=>a.addEventListener('click',()=>{

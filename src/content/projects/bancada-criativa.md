@@ -4,6 +4,7 @@ title: Bancada Criativa
 projectType: Produto Digital & Automação
 summary: Um app que organiza aulas, valores, fechamentos e uma pequena loja para quem vive do próprio trabalho artístico.
 year: 2026
+publishedAt: 2026-12-28
 status: Aplicação privada
 featured: false
 publish: true

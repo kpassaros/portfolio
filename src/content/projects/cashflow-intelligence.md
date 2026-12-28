@@ -4,6 +4,7 @@ title: CashFlow Intelligence
 projectType: Projeto de Dados & BI
 summary: Solução de inteligência financeira que consolida seis fontes, automatiza tratamento e conciliação e entrega análises no DataStudio.
 year: 2026
+publishedAt: 2026-09-13
 status: Concluído
 featured: true
 publish: true

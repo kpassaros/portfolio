@@ -181,7 +181,7 @@ A auditoria mínima **não é** uma certificação de segurança, acessibilidade
 
 1. Criar `src/content/projects/seu-slug.md`, seguindo o schema vigente.
 2. Colocar os assets em `public/projects/seu-slug/`.
-3. Definir `publish` e `featured` conscientemente.
+3. Definir `publishedAt`, `publish` e `featured` conscientemente.
 4. Descrever problema, papel, solução, entregas, limites e aprendizados.
 5. Executar audit, check e build; revisar desktop, notebook e celular.
 6. Publicar pelo fluxo de branch e PR, com rollback preservado.

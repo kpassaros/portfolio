@@ -4,6 +4,7 @@ title: Trama
 projectType: Produto Digital & Conhecimento
 summary: Um portal de estudo e consulta que conecta trilhas de tecnologia, exemplos explicados e referências oficiais — da primeira ideia à aplicação.
 year: 2026
+publishedAt: 2026-10-14
 status: Publicado
 featured: true
 publish: true
