@@ -64,6 +64,7 @@ A existência do código do formulário não comprova entrega de mensagens. O fl
 | **Bancada Criativa** | App privado de aulas, valores, fechamentos e loja para uma rotina artística, em capturas com dados fictícios | [Case](https://kpassaros.github.io/portfolio/projects/bancada-criativa/) |
 | **Baldrame** | App privado de acompanhamento de projetos de dados, em capturas com dados fictícios | [Case](https://kpassaros.github.io/portfolio/projects/baldrame/) |
 | **Central de Chamados & SLA** | Volume, prazo e recorrência de solicitações, com painel interativo | [Case](https://kpassaros.github.io/portfolio/projects/central-chamados-sla/) · [Base](kits/central-chamados-sla/) |
+| **Governança de Metas Comerciais** | Validação, versões e conciliação de metas em SQL, com cada consulta ao lado do resultado | [Case](https://kpassaros.github.io/portfolio/projects/governanca-comercial/) · [SQL](kits/governanca-comercial/) |
 | **Operations Command Center** | Capacidade de Tecnologia entre Run, Improve e Change | [Case](https://kpassaros.github.io/portfolio/projects/operations-command-center/) · [Kit Power BI](kits/operations-command-center/) |
 | **Production Performance Intelligence** | Volume, rendimento, perdas e lead time por linha e produto | [Case](https://kpassaros.github.io/portfolio/projects/production-performance/) · [Kit Power BI](kits/production-performance/) |
 

@@ -6,6 +6,7 @@ Bases fictícias, medidas e scripts para reproduzir os cases publicados.
 | --- | --- |
 | `cashflow-intelligence/` | Apps Script, base bruta e tratada, dimensões e guia do DataStudio |
 | `central-chamados-sla/` | Base de 240 chamados |
+| `governanca-comercial/` | SQL para MySQL 8, três cargas de metas, vendas e script de execução |
 | `operations-command-center/` | Base de 180 itens, medidas DAX e tema para Power BI |
 | `production-performance/` | Base de 320 lotes, medidas DAX e tema para Power BI |
 

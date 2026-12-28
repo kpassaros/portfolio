@@ -73,6 +73,17 @@ for (const [slug, csv] of Object.entries(demoData)) {
   if (embedded !== readText(`kits/${slug}/${csv}`).trim()) errors.push(`${slug}: data.js difere de kits/${slug}/${csv}`);
 }
 
+// O SQL exibido na demonstração e no texto do case precisa ser o mesmo do kit.
+const sqlDir = 'kits/governanca-comercial/sql';
+const kitSql = Object.fromEntries(fs.readdirSync(sqlDir).map((file) => [file.replace('.sql', ''), readText(path.join(sqlDir, file)).trim()]));
+const demoSql = JSON.parse(readText('public/projects/governanca-comercial/demo/data.js').match(/window\.DEMO = ([\s\S]*);/)[1]);
+for (const [id, { sql }] of Object.entries(demoSql)) {
+  if (sql !== kitSql[id]) errors.push(`governanca-comercial: data.js difere de ${sqlDir}/${id}.sql; rode executar.mjs`);
+}
+for (const [, block] of readText('src/content/projects/governanca-comercial.md').matchAll(/```sql\n([\s\S]*?)\n```/g)) {
+  if (!Object.values(kitSql).some((sql) => sql.includes(block))) errors.push(`governanca-comercial.md: trecho de SQL diferente do kit: ${block.split('\n')[0]}`);
+}
+
 const labText = readText('src/content/labs/futureviz-lab.md');
 if (labText.includes('validatedCapabilities:')) {
   errors.push('futureviz-lab.md: capacidades não podem ser apresentadas como validadas');
