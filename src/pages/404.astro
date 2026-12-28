@@ -1,0 +1,5 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base=import.meta.env.BASE_URL;
+---
+<BaseLayout title="Página não encontrada — Kaíque Passaros"><section class="page-hero compact"><p class="eyebrow">ERRO 404</p><h1>Esta página não existe ou mudou de endereço.</h1><p class="lede">O conteúdo que você procura pode estar entre os projetos ou nos Labs.</p><div class="actions"><a class="primary" href={`${base}projects/`}>Ver projetos</a><a class="secondary" href={`${base}labs/`}>Ver Labs</a><a class="secondary" href={`${base}contact/`}>Falar comigo</a></div></section></BaseLayout>

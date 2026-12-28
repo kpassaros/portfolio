@@ -1,8 +1,8 @@
 # Atualizar a carreira
 
-A página de carreira é preenchida por `data/experience.json`; não é necessário editar o HTML.
+A página de carreira é preenchida por `src/data/experience.json`; não é necessário editar o HTML.
 
-1. Abra `data/experience.json`.
+1. Abra `src/data/experience.json`.
 2. Duplique um objeto existente.
 3. Atualize `period`, `company`, `role`, `summary` e `highlights`.
 4. Mantenha o cargo mais recente no topo.

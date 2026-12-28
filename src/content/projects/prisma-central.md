@@ -5,7 +5,7 @@ projectType: Projeto de Dados & Engenharia
 summary: Três fontes sintéticas, um pipeline reproduzível e uma leitura rastreável de qualidade cadastral e conciliação.
 year: 2026
 status: Publicado
-featured: false
+featured: true
 publish: true
 cover: projects/prisma-central/cover.webp
 technologies: [Python, SQLite, API REST, JSONL, HTML, CSS, JavaScript, GitHub Actions, GitHub Pages]
@@ -51,7 +51,7 @@ O universo padrão parte de **120 cadastros Core**, com geração determinístic
 
 A geração, a API em loopback, a extração, a validação e a conciliação são executadas pelo pipeline Python durante a preparação do artefato. O site público é estático: busca, filtros e navegação trabalham no navegador sobre os resultados já preparados. Ele não chama APIs operacionais, não mantém banco remoto e não recebe bases reais dos visitantes.
 
-As capturas acima foram obtidas localmente da demonstração sintética. A publicação da demo e do favicon foi confirmada pelo autor; as imagens não são comprovantes do deploy remoto.
+As capturas acima foram obtidas localmente da demonstração sintética.
 
 ## Limites que fazem parte da solução
 

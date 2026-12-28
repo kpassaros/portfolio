@@ -10,4 +10,4 @@ As demonstrações usam dados sintéticos e estruturas anonimizadas. Resultados 
 Não publicar credenciais, tokens, endpoints internos, nomes de clientes, dados pessoais, responsáveis, registros operacionais, CNPJs, telefones, e-mails corporativos ou bases originais.
 
 ## Identificação visual
-Cada projeto deve preencher `projectType`, `dataNature` e `disclosure` em `project.json`.
+Cada case deve dizer no texto que a demonstração é fictícia e o que ela não comprova. As demos em iframe já exibem esse aviso.

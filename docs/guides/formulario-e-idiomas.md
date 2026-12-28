@@ -4,4 +4,4 @@
 Endpoint configurado: `https://formspree.io/f/xwlkdrlo`. O envio usa `fetch`, apresenta sucesso ou erro dentro da página e não redireciona o visitante.
 
 ## Idiomas
-A preferência fica em `localStorage`. Textos comuns em inglês estão em `data/i18n/en-US.json`; projetos usam `i18n.en-US` dentro de cada `project.json`.
+A versão atual do site está somente em português. As traduções da versão anterior ficaram em `archive/dados/i18n/`.

@@ -406,3 +406,18 @@ body[data-page]::before{display:none!important}
   #page-loader.origami-loader .approved-loader-video{display:none}
   #page-loader.origami-loader .approved-loader-static{display:block}
 }
+
+/* v15 — revisão de UX: menu móvel, contraste, selos, cards e introdução */
+html[data-theme="light"]{--accent:#1b5fb0;--stack:#1b5fb0}
+.menu-toggle{place-content:center;gap:6px}.menu-toggle span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor}
+.theme-toggle svg{display:block!important;width:20px;height:20px}
+.project-meta{align-items:center}.status-badge[data-status]{flex:none;background:var(--accent-soft);color:var(--accent)}
+.status-badge[data-status="Experimental"],.status-badge[data-status="Em construção"]{background:rgba(224,154,36,.14)!important;color:#e0a53a!important}
+.status-badge[data-status="Estudo de caso"]{background:rgba(133,95,209,.16)!important;color:#b79af2!important}
+html[data-theme="light"] .status-badge:is([data-status="Experimental"],[data-status="Em construção"]){color:#7a4f00!important}
+html[data-theme="light"] .status-badge[data-status="Estudo de caso"]{color:#5b35a8!important}
+.project-summary h2{min-height:0}.project-cover img{height:auto}
+.text-link{white-space:nowrap;flex:none}
+.skip-intro #page-loader{display:none!important}.skip-intro body.loader-active{overflow:visible!important}
+.loader-skip{position:absolute;right:24px;bottom:24px;z-index:5;min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(7,15,23,.7);color:#f4f6f5;font:inherit;cursor:pointer}
+.loader-skip:hover,.loader-skip:focus-visible{border-color:#69a9ee}

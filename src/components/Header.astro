@@ -15,9 +15,9 @@ const nav = [
     </a>
     <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
     <div class="nav-links">
-      {nav.map(([id,label,path]) => <a class={active===id?'active':''} href={`${base}${path}`}><span>{label}</span></a>)}
+      {nav.map(([id,label,path]) => <a class={active===id?'active':''} aria-current={active===id?'page':undefined} href={`${base}${path}`}><span>{label}</span></a>)}
       <div class="nav-actions">
-        <button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">☼</button>
+        <button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></svg></button>
       </div>
     </div>
   </nav>

@@ -40,7 +40,7 @@ Eu precisava de um lugar em que adicionar um projeto não significasse copiar um
 
 A arquitetura atual usa **Astro em modo estático**, Content Collections e layouts compartilhados. O case vive em Markdown com frontmatter validado; as imagens ficam em `public/`; as rotas são geradas no build. O visitante recebe HTML, CSS e JavaScript, sem precisar de um servidor Astro.
 
-A trajetória anterior também permanece no repositório. Há conteúdo e arquivos legados que ainda precisam de curadoria. Preservá-los não significa tratá-los como uma segunda aplicação vigente.
+A versão anterior do site foi removida. O que só existia nela, como estudos, bases e originais da marca, está em [`archive/`](archive/README.md), fora do build.
 
 ## O que você encontra no site
 
@@ -60,11 +60,12 @@ A existência do código do formulário não comprova entrega de mensagens. O fl
 | **CashFlow Intelligence** | Consolidação financeira, tratamento, conciliação e dashboard DataStudio com demonstração sintética | [Case](https://kpassaros.github.io/portfolio/projects/cashflow-intelligence/) |
 | **FutureViz Components** | Biblioteca de componentes e contratos para experiências de BI e web | [Case](https://kpassaros.github.io/portfolio/projects/futureviz-components/) · [Aplicação](https://kpassaros.github.io/futureviz-bi-components/index.html) |
 | **Prisma Central** | Engenharia de dados, qualidade cadastral e conciliação explicável entre ERP Core, CRM e Omnichannel sintéticos | [Demo](https://kpassaros.github.io/prisma-central/) · [Código](https://github.com/kpassaros/prisma-central) |
-| **FutureViz Lab** | Protótipo de investigação de uma experiência de construção de componentes — não uma capacidade validada de produção | [Lab](https://kpassaros.github.io/portfolio/labs/futureviz-lab/) |
+| **Trama** | Portal de estudo e consulta com trilhas, exemplos explicados e referências oficiais | [Case](https://kpassaros.github.io/portfolio/projects/trama/) · [Aplicação](https://kpassaros.github.io/trama/) |
+| **Central de Chamados & SLA** | Volume, prazo e recorrência de solicitações, com painel interativo | [Case](https://kpassaros.github.io/portfolio/projects/central-chamados-sla/) · [Base](kits/central-chamados-sla/) |
+| **Operations Command Center** | Capacidade de Tecnologia entre Run, Improve e Change | [Case](https://kpassaros.github.io/portfolio/projects/operations-command-center/) · [Kit Power BI](kits/operations-command-center/) |
+| **Production Performance Intelligence** | Volume, rendimento, perdas e lead time por linha e produto | [Case](https://kpassaros.github.io/portfolio/projects/production-performance/) · [Kit Power BI](kits/production-performance/) |
 
-**Inclusão preparada neste pacote:** o case do Prisma está em `src/content/projects/prisma-central.md`. Sua rota prevista é `/portfolio/projects/prisma-central/`, após PR, checks e deploy. A demo independente já foi confirmada pelo autor. Não confundir essa confirmação com a publicação do novo case no portfólio.
-
-O Prisma entra no catálogo com `featured: false`, preservando os destaques atuais da Home. A promoção a destaque é uma decisão separada.
+Os **Labs** reúnem protótipos com limites explícitos: AI Enablement Hub, FutureViz Lab, HubSpot (dois), Medicator, OmniChat e Quick Access Hub. [Ver Labs](https://kpassaros.github.io/portfolio/labs/).
 
 ### Prisma Central — uma amostra do processo
 
@@ -117,13 +118,14 @@ portfolio/
 │   ├── pages/                  # Rotas Astro
 │   └── styles/                 # Identidade visual compartilhada
 ├── scripts/audit.mjs            # Auditoria mínima de conteúdo
+├── kits/                        # Bases fictícias e medidas para reproduzir os cases
+├── archive/                     # Material histórico, fora do build
+├── .claude/agents/              # Agentes de apoio: ux, designer, fullstack e coordenador
 ├── docs/                        # Decisões, revisão e assets do README
 ├── astro.config.mjs
 ├── package.json
 └── package-lock.json
 ```
-
-As pastas antigas `content/`, `data/`, `assets/` e páginas HTML na raiz ainda existem, mas **não substituem `src/` e `public/`**. Algumas guardam artefatos que precisam ser preservados antes de qualquer exclusão. A auditoria indica os candidatos e os riscos.
 
 ## Tecnologias usadas no site
 
@@ -212,19 +214,19 @@ Versão estável / tag de rollback
 - O prefixo do Pages é passado no build; links e assets precisam funcionar em `/portfolio/`.
 - Mantenha a branch até a homologação final e reverta o PR se houver regressão.
 
-**Validação desta preparação:** a auditoria mínima e as verificações locais de conteúdo/assets foram executadas. O build Astro local ficou bloqueado porque uma dependência não estava disponível no cache offline. O check, o build completo e os links externos devem ser confirmados no ambiente com dependências instaladas e no PR; este README não declara os checks remotos aprovados.
+## Agentes de apoio
 
-## Documentação, legado e limites
+Quatro agentes do Claude Code ficam em `.claude/agents/`: **ux** avalia jornada e acessibilidade, **designer** cuida da identidade visual, **fullstack** implementa e verifica, e **coordenador** prioriza e dá o aceite. Dentro do repositório, peça pelo nome, por exemplo: “use o agente ux para revisar a página de contato”.
+
+## Documentação e limites
 
 - [Guia de inclusão de projetos](docs/guides/adicionar-projetos-e-labs.md) — fonte atual para adicionar cases Astro.
-- [Auditoria do repositório e plano de limpeza](docs/audits/2026-10-06-prisma-readme-audit.md) — 24 READMEs da baseline, duplicações e riscos.
+- [Auditoria do repositório e plano de limpeza](docs/audits/2026-10-06-prisma-readme-audit.md) — registro histórico, anterior à limpeza de dezembro de 2026.
 - [Checklist de homologação](docs/guides/homologacao.md) — roteiro a executar, não um atestado de aprovação.
-- [Política de dados](docs/guides/politica-de-dados.md) — princípios vigentes; o trecho final ainda usa nomes de campos do contrato legado, conforme a auditoria.
+- [Política de dados](docs/guides/politica-de-dados.md) — princípios vigentes.
 - [Histórico de evolução](docs/EVOLUCAO-DO-PORTFOLIO.md) — decisões e entregas históricas, não inventário de funcionalidades atuais.
 
-O pacote preserva arquivos antigos e não executa limpeza automática. Não aplicar instruções de pacotes históricos à aplicação vigente sem revisar os caminhos e o impacto.
-
-**Segurança:** tudo em `public/` pode ser servido ao visitante. Não colocar ali segredos, bases reais, endpoints internos ou arquivos operacionais. `.gitignore` não remove dados que já tenham sido versionados; o histórico Git não está incluído no ZIP auditado.
+**Segurança:** tudo em `public/` pode ser servido ao visitante. Não colocar ali segredos, bases reais, endpoints internos ou arquivos operacionais. `.gitignore` não remove dados que já tenham sido versionados.
 
 **Serviços externos:** dashboards, formulário, badges e estatísticas têm disponibilidade e regras próprias. Um link configurado não comprova acesso atual. Os dados de demonstração de cada projeto devem ser identificados no respectivo case.
 

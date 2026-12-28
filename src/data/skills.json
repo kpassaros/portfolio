@@ -52,7 +52,8 @@
         "JavaScript",
         "HTML",
         "CSS",
-        "Google Apps Script"
+        "Google Apps Script",
+        "TypeScript"
       ]
     },
     {
@@ -117,6 +118,14 @@
         {
           "name": "GitHub",
           "purpose": "Hospedagem de repositórios, colaboração, documentação e automação de deploy."
+        },
+        {
+          "name": "GitHub Actions",
+          "purpose": "Validação e publicação automática deste portfólio, da Trama e da Prisma Central."
+        },
+        {
+          "name": "Astro",
+          "purpose": "Construção de sites estáticos com conteúdo validado, como este portfólio."
         },
         {
           "name": "dbdiagram.io",
