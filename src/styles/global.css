@@ -202,6 +202,8 @@ body.home-loading > #site-footer{opacity:0!important}
 #career-timeline.timeline{--progress:0%}
 #career-timeline.timeline::after{height:var(--progress)!important;transition:height .14s linear}
 .career-date{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+.career-content{padding-bottom:44px}
+@media(max-width:800px){.career-entry.side-left .career-date,.career-entry.side-right .career-date{padding:7px 0 0 16px!important}.career-entry .career-content{padding-bottom:0!important}}
 @media(min-width:801px){
   .career-entry.side-right .career-date{grid-column:1!important;grid-row:1!important;text-align:right!important;padding:8px 30px 0 0!important}
   .career-entry.side-left .career-date{grid-column:3!important;grid-row:1!important;text-align:left!important;padding:8px 0 0 30px!important}
