@@ -245,7 +245,7 @@ São métricas dinâmicas do **repositório `portfolio`**, não resultados de ne
 
 ## Autor e atividade do perfil
 
-**Kaíque Passaros** — Dados, BI e Transformação Digital.
+**Kaíque Passaros** — Desenvolvedor e Consultor de Dados.
 
 [Portfólio](https://kpassaros.github.io/portfolio/) · [GitHub](https://github.com/kpassaros) · [LinkedIn](https://www.linkedin.com/in/kaiquepassaros/)
 

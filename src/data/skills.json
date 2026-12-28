@@ -84,6 +84,10 @@
           "purpose": "Bases colaborativas, protótipos e integrações leves com o ecossistema Google."
         },
         {
+          "name": "Qlik Sense",
+          "purpose": "Desenvolvimento de painéis e análises interativas no ecossistema Qlik."
+        },
+        {
           "name": "QlikView",
           "purpose": "Desenvolvimento e manutenção de análises e dashboards legados."
         },
@@ -106,6 +110,10 @@
         {
           "name": "Microsoft Planner",
           "purpose": "Organização visual de tarefas e planos integrados ao Microsoft 365."
+        },
+        {
+          "name": "Postman",
+          "purpose": "Consulta e validação de APIs usadas como fonte de dados."
         },
         {
           "name": "Visual Studio Code",
@@ -159,7 +167,8 @@
         "SQL Server",
         "MySQL",
         "Snowflake",
-        "Microsoft Fabric"
+        "Microsoft Fabric",
+        "Databricks"
       ]
     },
     {
@@ -280,6 +289,10 @@
             "purpose": "Collaborative datasets, prototypes and lightweight Google integrations."
           },
           {
+            "name": "Qlik Sense",
+            "purpose": "Interactive dashboards and analytics in the Qlik ecosystem."
+          },
+          {
             "name": "QlikView",
             "purpose": "Development and maintenance of legacy analytics and dashboards."
           },
@@ -302,6 +315,10 @@
           {
             "name": "Microsoft Planner",
             "purpose": "Visual task and plan management within Microsoft 365."
+          },
+          {
+            "name": "Postman",
+            "purpose": "Querying and validating APIs used as data sources."
           },
           {
             "name": "Visual Studio Code",
@@ -348,7 +365,8 @@
           "MySQL",
           "Snowflake",
           "Microsoft Fabric",
-          "Azure"
+          "Azure",
+          "Databricks"
         ]
       },
       {

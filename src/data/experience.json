@@ -1,86 +1,148 @@
 [
   {
-    "period": "2025–atual",
-    "company": "Flukka Pharma",
-    "role": "Especialista de Transformação Digital",
-    "summary": "Conexão entre negócio, sistemas, dados e tecnologia. Projetos, automações, processos rastreáveis, governança e adoção de IA.",
+    "period": "out. 2026 – atual",
+    "company": "NCS Consultoria",
+    "role": "Desenvolvedor e Consultor de Dados",
+    "summary": "Transformo demandas de negócio em soluções de dados com Python, Power BI, Databricks e Qlik, do levantamento de requisitos à apresentação para o solicitante.",
     "highlights": [
-      "Estruturação de central de solicitações orientada por SLA",
-      "Mais de 100 demandas mensais com 98% dentro do prazo",
-      "Governança analítica, documentação e evolução de dashboards"
+      "Levantamento de requisitos e tradução de necessidades em indicadores e painéis",
+      "Modelagem de dados e dashboards em Web, Databricks, Power BI e Qlik",
+      "Tratamento, integração e validação de fontes com Python, Fabric, Postman e Power Query",
+      "Criação do Modus Datum, ferramenta que reúne tarefas, arquitetura, protótipos, apresentações e códigos de cada demanda"
     ],
     "en": {
-      "period": "2025–present",
-      "company": "Flukka Pharma",
-      "role": "Digital Transformation Specialist",
-      "summary": "Connecting business, systems, data and technology through projects, automation, traceable processes, governance and AI adoption.",
+      "period": "Oct 2026 – present",
+      "company": "NCS Consultoria",
+      "role": "Data Developer and Consultant",
+      "summary": "Turning business requests into data solutions with Python, Power BI, Databricks and Qlik, from requirements gathering to the final presentation.",
       "highlights": [
-        "SLA-oriented service request center design",
-        "More than 100 monthly requests with 98% delivered on time",
-        "Analytics governance, documentation and dashboard evolution"
+        "Requirements gathering, translating needs into metrics and dashboards",
+        "Data modeling and dashboards on Web, Databricks, Power BI and Qlik",
+        "Data preparation, integration and validation with Python, Fabric, Postman and Power Query",
+        "Creator of Modus Datum, a tool that brings together the tasks, architecture, prototypes, presentations and code of each request"
       ]
-    },
-    "side": "right"
+    }
   },
   {
-    "period": "2024–2025",
+    "period": "mar. 2025 – out. 2026",
     "company": "Flukka Pharma",
-    "role": "Analista de Dados Sênior",
-    "summary": "Tradução de necessidades em KPIs, consultas SQL, bases estruturadas e dashboards confiáveis.",
+    "role": "Especialista de Transformação Digital",
+    "summary": "Escopo híbrido de coordenação em Tecnologia, conectando negócio, operação, dados e sistemas para transformar problemas em processos rastreáveis, indicadores e automações.",
     "highlights": [
-      "Exploração e documentação de SQL Server",
-      "Validação de regras, granularidade e qualidade de dados",
+      "Central de chamados orientada por SLA, de cerca de 60 para mais de 100 demandas mensais, com 98% dentro do prazo",
+      "Implantação do Notion para gestão de projetos, solicitações e base de conhecimento",
+      "Dataset oficial, padronização de regras e painéis estratégicos em Star Schema",
+      "Playbooks, workshops e adoção de IA e automação nas equipes"
+    ],
+    "en": {
+      "period": "Mar 2025 – Oct 2026",
+      "company": "Flukka Pharma",
+      "role": "Digital Transformation Specialist",
+      "summary": "Hybrid coordination role in Technology, connecting business, operations, data and systems to turn problems into traceable processes, metrics and automation.",
+      "highlights": [
+        "SLA-driven service desk, from around 60 to more than 100 monthly requests, with 98% delivered on time",
+        "Notion rollout for project, request and knowledge management",
+        "Official dataset, standardized rules and strategic dashboards in Star Schema",
+        "Playbooks, workshops and adoption of AI and automation across teams"
+      ]
+    }
+  },
+  {
+    "period": "jul. 2024 – mar. 2025",
+    "company": "Flukka Pharma",
+    "role": "Analista de Tecnologia e Dados Sênior",
+    "summary": "Estruturação de uma base confiável, conectando dados, processos, regras de negócio e BI para apoiar decisões.",
+    "highlights": [
+      "Exploração e documentação de um banco SQL Server sem documentação prévia",
+      "Consultas e bases estruturadas no lugar de análises manuais em CSV e Excel",
+      "Validação de regras, métricas e granularidade dos indicadores",
       "Integrações entre Notion, Power BI, Excel e Power Query"
     ],
     "en": {
-      "period": "2024–2025",
+      "period": "Jul 2024 – Mar 2025",
       "company": "Flukka Pharma",
-      "role": "Senior Data Analyst",
-      "summary": "Translating needs into KPIs, SQL queries, structured datasets and reliable dashboards.",
+      "role": "Senior Technology and Data Analyst",
+      "summary": "Building a reliable foundation that connects data, processes, business rules and BI to support decisions.",
       "highlights": [
-        "SQL Server exploration and documentation",
-        "Validation of business rules, granularity and data quality",
+        "Exploration and documentation of a previously undocumented SQL Server database",
+        "Structured queries and datasets replacing manual CSV and Excel analysis",
+        "Validation of business rules, metrics and granularity",
         "Integrations across Notion, Power BI, Excel and Power Query"
       ]
-    },
-    "side": "left"
+    }
   },
   {
-    "period": "2021–2024",
+    "period": "jun. 2021 – jun. 2024",
     "company": "SK Automotive",
     "role": "Analista de Business Intelligence Jr.",
-    "summary": "BI, digital e e-commerce com dashboards, automações, APIs e melhoria de processos.",
+    "summary": "Escopo híbrido entre BI, sistemas e e-commerce, com dashboards, automações, integrações e melhoria de processos.",
     "highlights": [
-      "Power BI, QlikView e Looker Studio",
-      "MySQL, Python e Google Apps Script",
-      "Integrações, VTEX e ferramentas internas"
+      "Dashboards em Power BI, QlikView e Looker Studio",
+      "Consultas em MySQL e integrações via API com Python e Google Apps Script",
+      "E-commerce B2B na VTEX, com análise de produtos e conversões",
+      "Suporte, testes e capacitação em sistemas como o TOTVS Protheus"
     ],
     "en": {
-      "period": "2021–2024",
+      "period": "Jun 2021 – Jun 2024",
       "company": "SK Automotive",
       "role": "Junior Business Intelligence Analyst",
-      "summary": "BI, digital and e-commerce through dashboards, automation, APIs and process improvement.",
+      "summary": "Hybrid role across BI, systems and e-commerce through dashboards, automation, integrations and process improvement.",
       "highlights": [
-        "Power BI, QlikView and Looker Studio",
-        "MySQL, Python and Google Apps Script",
-        "Integrations, VTEX and internal tools"
+        "Dashboards in Power BI, QlikView and Looker Studio",
+        "MySQL queries and API integrations with Python and Google Apps Script",
+        "B2B e-commerce on VTEX, with product and conversion analysis",
+        "Support, testing and training on systems such as TOTVS Protheus"
       ]
-    },
-    "side": "right"
+    }
   },
   {
-    "period": "2016–2021",
-    "company": "Fast Shop • SK Automotive",
-    "role": "Operação, administração e vendas",
-    "summary": "Base prática em atendimento, ERP, logística, processos comerciais e indicadores operacionais.",
+    "period": "set. 2019 – jun. 2021",
+    "company": "SK Automotive",
+    "role": "Assistente Administrativo de Vendas",
+    "summary": "Operação comercial de uma distribuidora automotiva com presença nacional e mais de 60 filiais.",
+    "highlights": [
+      "Gestão de carteiras de vendedores e acompanhamento do funil de vendas",
+      "TOTVS Protheus de ponta a ponta, dos cadastros ao faturamento",
+      "Análises de vendas para fechamentos e apresentações gerenciais"
+    ],
+    "en": {
+      "period": "Sep 2019 – Jun 2021",
+      "company": "SK Automotive",
+      "role": "Sales Administrative Assistant",
+      "summary": "Sales operations at an automotive distributor with nationwide presence and more than 60 branches.",
+      "highlights": [
+        "Sales portfolio management and funnel tracking",
+        "End-to-end use of TOTVS Protheus, from records to invoicing",
+        "Sales analysis for period closings and management presentations"
+      ]
+    }
+  },
+  {
+    "period": "abr. 2018 – set. 2019",
+    "company": "SK Automotive",
+    "role": "Jovem Aprendiz em Administração e Logística",
+    "summary": "Apoio às rotinas administrativas, comerciais e operacionais, com atendimento, notas fiscais no TOTVS Protheus, inventários e controle de estoque.",
     "highlights": [],
     "en": {
-      "period": "2016–2021",
-      "company": "Fast Shop • SK Automotive",
-      "role": "Operations, administration and sales",
-      "summary": "Practical foundation in customer service, ERP, logistics, commercial processes and operational metrics.",
+      "period": "Apr 2018 – Sep 2019",
+      "company": "SK Automotive",
+      "role": "Administration and Logistics Apprentice",
+      "summary": "Support for administrative, sales and operational routines, including customer service, invoicing in TOTVS Protheus, stock counts and inventory control.",
       "highlights": []
-    },
-    "side": "left"
+    }
+  },
+  {
+    "period": "jul. 2016 – dez. 2017",
+    "company": "Fast Shop",
+    "role": "Jovem Aprendiz em Administração",
+    "summary": "Atendimento ao público, processos de garantia e apoio à gestão na implantação e no acompanhamento de processos.",
+    "highlights": [],
+    "en": {
+      "period": "Jul 2016 – Dec 2017",
+      "company": "Fast Shop",
+      "role": "Administration Apprentice",
+      "summary": "Customer service, warranty processes and support for management in process rollout and monitoring.",
+      "highlights": []
+    }
   }
 ]
