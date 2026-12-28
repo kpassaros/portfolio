@@ -54,7 +54,7 @@ links: []
 
 ## Começar pela rotina
 
-O app parte de uma pergunta simples: **para quem trabalhei, o que fiz e quanto tenho a receber?** O lançamento pede só o que a pessoa já sabe ao sair da aula. O valor vem do combinado com cada ateliê, e qualquer ajuste pede um motivo, para a conversa no fim do mês não depender da lembrança.
+O Bancada Criativa foi criado para a artista **Bruna Prado**, que dá aulas em ateliês e vende as próprias peças. O app parte de uma pergunta simples: **para quem trabalhei, o que fiz e quanto tenho a receber?** O lançamento pede só o que a pessoa já sabe ao sair da aula. O valor vem do combinado com cada ateliê, e qualquer ajuste pede um motivo, para a conversa no fim do mês não depender da lembrança.
 
 ## Decisões de experiência
 
