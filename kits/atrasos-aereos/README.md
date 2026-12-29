@@ -40,6 +40,10 @@ Depois de mudar os resultados ou o SQL, rode `node scripts/atrasos-aereos-demo.m
 
 ## Rodar no Databricks
 
+O caminho mais curto é o notebook [`executar_no_databricks.py`](executar_no_databricks.py): crie uma pasta Git com este repositório no workspace, abra o notebook e clique em **Run all**. A última parte compara as tabelas criadas com os arquivos de `resultados/`.
+
+### Como job agendável
+
 Precisa de um workspace com Unity Catalog e computação serverless, como o da Free Edition, e da [CLI do Databricks](https://docs.databricks.com/dev-tools/cli/).
 
 ```bash

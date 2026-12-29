@@ -88,14 +88,14 @@ def qualidade(spark, raiz):
         raise QualidadeReprovada(", ".join(reprovadas))
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--etapa", choices=["bronze", "prata", "qualidade", "ouro", "tudo"], default="tudo")
     parser.add_argument("--raiz", help="Pasta do kit; o job do Databricks informa o caminho publicado")
     parser.add_argument("--catalogo", default="workspace")
     parser.add_argument("--esquema", default="atrasos_aereos")
     parser.add_argument("--local", metavar="PASTA", help="Roda em Spark local e grava nesta pasta")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     raiz = Path(args.raiz) if args.raiz else Path(__file__).resolve().parent.parent
     if args.local:

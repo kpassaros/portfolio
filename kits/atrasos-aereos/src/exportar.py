@@ -4,6 +4,7 @@
 """
 import argparse
 import csv
+import io
 from pathlib import Path
 
 from pipeline import sessao_local
@@ -18,6 +19,15 @@ ORDEM = {
 }
 
 
+def para_csv(spark, tabela):
+    dados = spark.table(tabela).orderBy(*ORDEM[tabela.split(".")[-1]])
+    texto = io.StringIO()
+    escrita = csv.writer(texto, lineterminator="\n")
+    escrita.writerow(dados.columns)
+    escrita.writerows(dados.collect())
+    return texto.getvalue()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--local", required=True, metavar="PASTA")
@@ -27,12 +37,8 @@ def main():
     destino = Path(__file__).resolve().parent.parent / "resultados"
     destino.mkdir(exist_ok=True)
     spark = sessao_local(args.local)
-    for tabela, ordem in ORDEM.items():
-        dados = spark.table(f"{args.esquema}.{tabela}").orderBy(*ordem)
-        with open(destino / f"{tabela}.csv", "w", newline="", encoding="utf-8") as arquivo:
-            escrita = csv.writer(arquivo, lineterminator="\n")
-            escrita.writerow(dados.columns)
-            escrita.writerows(dados.collect())
+    for tabela in ORDEM:
+        (destino / f"{tabela}.csv").write_text(para_csv(spark, f"{args.esquema}.{tabela}"), encoding="utf-8")
         print(tabela)
 
 
