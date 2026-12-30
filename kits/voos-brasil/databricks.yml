@@ -1,0 +1,77 @@
+# Job mensal. O notebook instalar_no_databricks cria o mesmo job a partir deste arquivo.
+# Pela CLI: databricks bundle deploy && databricks bundle run voos_brasil
+bundle:
+  name: voos-brasil
+
+variables:
+  catalogo:
+    description: Catálogo do Unity Catalog em que o esquema será criado
+    default: workspace
+  esquema:
+    description: Esquema que recebe as tabelas
+    default: voos_brasil
+
+targets:
+  dev:
+    mode: development
+    default: true
+
+resources:
+  jobs:
+    voos_brasil:
+      name: voos-brasil-carga-mensal
+      max_concurrent_runs: 1
+      # Dia 5, às 6h: relê o último mês, que a ANAC pode ter corrigido, e busca o seguinte.
+      schedule:
+        quartz_cron_expression: '0 0 6 5 * ?'
+        timezone_id: America/Sao_Paulo
+        pause_status: UNPAUSED
+      parameters:
+        - name: meses
+          default: automatico
+      environments:
+        - environment_key: dados
+          spec:
+            environment_version: '4'
+            dependencies: [airportsdata==20261229]
+        - environment_key: modelo
+          spec:
+            environment_version: '4'
+            dependencies: [mlflow==3.19.0, scikit-learn==1.10.0]
+      tasks:
+        - task_key: bronze
+          environment_key: dados
+          spark_python_task:
+            python_file: src/pipeline.py
+            parameters: ['--etapa', 'bronze', '--meses', '{{job.parameters.meses}}', '--raiz', '${workspace.file_path}', '--catalogo', '${var.catalogo}', '--esquema', '${var.esquema}']
+        - task_key: prata
+          depends_on: [{ task_key: bronze }]
+          environment_key: dados
+          spark_python_task:
+            python_file: src/pipeline.py
+            parameters: ['--etapa', 'prata', '--raiz', '${workspace.file_path}', '--catalogo', '${var.catalogo}', '--esquema', '${var.esquema}']
+        # Regra bloqueante reprovada: a tarefa falha e o lote não chega às tabelas publicadas.
+        - task_key: qualidade
+          depends_on: [{ task_key: prata }]
+          environment_key: dados
+          spark_python_task:
+            python_file: src/pipeline.py
+            parameters: ['--etapa', 'qualidade', '--raiz', '${workspace.file_path}', '--catalogo', '${var.catalogo}', '--esquema', '${var.esquema}']
+        - task_key: publicar
+          depends_on: [{ task_key: qualidade }]
+          environment_key: dados
+          spark_python_task:
+            python_file: src/pipeline.py
+            parameters: ['--etapa', 'publicar', '--raiz', '${workspace.file_path}', '--catalogo', '${var.catalogo}', '--esquema', '${var.esquema}']
+        - task_key: ouro
+          depends_on: [{ task_key: publicar }]
+          environment_key: dados
+          spark_python_task:
+            python_file: src/pipeline.py
+            parameters: ['--etapa', 'ouro', '--raiz', '${workspace.file_path}', '--catalogo', '${var.catalogo}', '--esquema', '${var.esquema}']
+        - task_key: previsao
+          depends_on: [{ task_key: ouro }]
+          environment_key: modelo
+          spark_python_task:
+            python_file: src/modelo.py
+            parameters: ['--catalogo', '${var.catalogo}', '--esquema', '${var.esquema}']

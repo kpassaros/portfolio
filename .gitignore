@@ -22,6 +22,7 @@ __pycache__/
 .pytest_cache/
 .dados/
 .databricks/
+mlruns/
 
 # Test and coverage output
 coverage/

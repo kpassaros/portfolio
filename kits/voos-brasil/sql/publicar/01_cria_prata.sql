@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS prata_voos AS
+SELECT * FROM lote_voos WHERE false
