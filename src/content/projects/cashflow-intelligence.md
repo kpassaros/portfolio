@@ -17,6 +17,8 @@ results:
   - Pipeline reproduzível com preservação das fontes brutas
   - Modelo analítico com conciliação e log de qualidade
   - Dashboard navegável com atualização programada
+  - Representação interativa em HTML com seis visões, do saldo mensal à qualidade da base
+demo: projects/cashflow-intelligence/demo/index.html
 architecture: [CSV e fontes brutas, Google Sheets, Apps Script, Fatos e dimensões, DataStudio]
 embeds:
   - type: iframe
@@ -33,4 +35,14 @@ links:
     primary: false
 ---
 
-A demonstração utiliza dados sintéticos e preserva o mesmo iframe navegável aprovado no hotfix de produção.
+## Duas formas de explorar
+
+A primeira demonstração é uma representação em HTML, feita com a mesma base tratada que está no kit. Ela responde às perguntas do projeto em seis visões, com filtros, dica em cada marca e uma tabela por gráfico. Logo abaixo está o painel original, no DataStudio.
+
+## O que a base mostra
+
+As saídas superaram as entradas em 12 dos 20 meses. O saldo acumulado chegou ao ponto mais baixo em novembro de 2025 e se recuperou só em parte até agosto de 2026.
+
+## Limites
+
+Todos os registros são fictícios. A representação lê uma cópia fixa da base; a atualização programada acontece no fluxo do DataStudio.

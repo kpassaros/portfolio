@@ -64,6 +64,7 @@ for (const file of productionFiles) {
 
 // As demonstrações de BI embutem uma cópia da base do kit; as duas precisam ser iguais.
 const demoData = {
+  'cashflow-intelligence': 'datastudio-kit/base_tratada.csv',
   'central-chamados-sla': 'chamados_ficticios.csv',
   'operations-command-center': 'operacoes_ficticias.csv',
   'production-performance': 'producao_ficticia.csv'
@@ -71,6 +72,27 @@ const demoData = {
 for (const [slug, csv] of Object.entries(demoData)) {
   const embedded = readText(`public/projects/${slug}/demo/data.js`).match(/`([\s\S]*)`/)?.[1];
   if (embedded !== readText(`kits/${slug}/${csv}`).trim()) errors.push(`${slug}: data.js difere de kits/${slug}/${csv}`);
+}
+
+// As contagens de qualidade do CashFlow ficam escritas no config.js; aqui elas são refeitas a partir da base bruta.
+{
+  const [head, ...raw] = readText('kits/cashflow-intelligence/datastudio-kit/base_bruta.csv').trim().split('\n')
+    .map((line) => [...line.matchAll(/("[^"]*"|[^,]*)(?:,|$)/g)].map((match) => match[1]));
+  const count = (field, test) => raw.filter((cells) => test(cells[head.indexOf(field)])).length;
+  const expected = {
+    linhas: raw.length,
+    movimentos: new Set(raw.map((cells) => cells[0])).size,
+    previsto: count('valor_previsto', (v) => v.includes('R$')),
+    categoria: count('categoria', (v) => v !== v.trim() || v[0] === v[0].toLowerCase()),
+    vencimento: count('data_vencimento', (v) => v.includes('/')),
+    pagamento: count('data_pagamento', (v) => v.includes('/')),
+    tipo: count('tipo', (v) => v === v.toUpperCase()),
+    centro: count('centro_custo', (v) => !v.trim())
+  };
+  const config = readText('public/projects/cashflow-intelligence/demo/config.js');
+  for (const [key, value] of Object.entries(expected)) {
+    if (!new RegExp(`const RAW = \\{[^}]*\\b${key}: ${value}\\b`).test(config)) errors.push(`cashflow-intelligence: RAW.${key} difere da base bruta (${value})`);
+  }
 }
 
 const labText = readText('src/content/labs/futureviz-lab.md');
