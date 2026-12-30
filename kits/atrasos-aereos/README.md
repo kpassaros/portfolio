@@ -2,7 +2,7 @@
 
 Pipeline em camadas (bronze, prata e ouro) sobre 336.776 voos reais que saíram de Nova York em 2013. As regras estão em SQL; o PySpark carrega as fontes e coordena as etapas.
 
-**Estado da execução:** os números em `resultados/` vêm de uma rodada em Spark 4.3 local com Delta Lake, em 28/12/2026. O pacote para Databricks está pronto em `databricks.yml`, mas ainda não foi executado em um workspace.
+**Estado da execução:** os números em `resultados/` vêm de uma rodada em Spark 4.3 local com Delta Lake, em 28/12/2026. Em 30/12/2026, o notebook rodou no Databricks (Spark 4.2, Unity Catalog) e as seis tabelas saíram iguais. O job de `databricks.yml` ainda não foi executado.
 
 ## Onde olhar primeiro
 
