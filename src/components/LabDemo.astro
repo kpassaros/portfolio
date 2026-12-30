@@ -4,13 +4,25 @@ const { src, title, fallback, note = 'Demonstração com dados fictícios, sem c
 const base = import.meta.env.BASE_URL;
 ---
 <div class="lab-preview" data-lab-preview>
-  <p class="lab-preview-note">{note}</p>
+  <div class="lab-stage" data-lab-stage>
+  <div class="lab-bar">
+    <p class="lab-preview-note">{note}</p>
+    <button type="button" class="lab-expand" data-lab-expand hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="abrir" d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path class="fechar" d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg>
+      <span>Ampliar painel</span>
+    </button>
+  </div>
   <p class="lab-preview-loading" role="status">Carregando a demonstração…</p>
   <iframe class="lab-preview-frame" src={`${base}${src}`} title={title} loading="lazy" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+  </div>
   <details class="lab-preview-fallback"><summary>Se a prévia não carregar, veja a estrutura aqui</summary><p>A demonstração roda no seu navegador. O contexto, as decisões e os limites continuam disponíveis nesta página.</p><img src={`${base}${fallback}`} alt={`Prévia: ${title}`} loading="lazy"/></details>
 </div>
 <style>
-.lab-preview{margin-top:24px}.lab-preview-note{margin:0 0 16px}.lab-preview-loading{margin:0 0 12px}.lab-preview-frame{display:block;width:100%;height:950px;border:1px solid var(--border,#52615c);border-radius:12px;background:transparent}.lab-preview-fallback{margin-top:20px;border:1px solid var(--border,#52615c);border-radius:10px;padding:16px}.lab-preview-fallback summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.lab-preview-fallback p{margin:16px 0}.lab-preview-fallback img{display:block;max-width:100%;height:auto}.lab-preview-fallback summary:focus-visible{outline:3px solid #65adf0;outline-offset:4px}@media(max-width:760px){.lab-preview-frame{height:1300px}}
+.lab-preview{margin-top:24px}.lab-bar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:14px}.lab-preview .lab-preview-note{margin:0}
+.lab-expand{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--border,#52615c);border-radius:10px;background:var(--white);color:var(--ink);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}.lab-expand[hidden]{display:none}.lab-expand:hover{border-color:var(--accent)}.lab-expand:focus-visible{outline:3px solid #65adf0;outline-offset:3px}
+.lab-expand svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lab-expand .fechar,.lab-stage.is-expanded .abrir{display:none}.lab-stage.is-expanded .fechar{display:inline}
+.lab-stage.is-expanded{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;width:100%;height:100%;height:100dvh;margin:0;border:0;color:inherit;padding:10px 14px 14px;background:var(--paper)}.lab-stage.is-expanded .lab-bar{margin-bottom:10px}.lab-stage.is-expanded .lab-preview-frame{flex:1;min-height:0;height:auto!important}
+.lab-preview-loading{margin:0 0 12px}.lab-preview-frame{display:block;width:100%;height:950px;border:1px solid var(--border,#52615c);border-radius:12px;background:transparent}.lab-preview-fallback{margin-top:20px;border:1px solid var(--border,#52615c);border-radius:10px;padding:16px}.lab-preview-fallback summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.lab-preview-fallback p{margin:16px 0}.lab-preview-fallback img{display:block;max-width:100%;height:auto}.lab-preview-fallback summary:focus-visible{outline:3px solid #65adf0;outline-offset:4px}@media(max-width:760px){.lab-preview-frame{height:1300px}.lab-bar{flex-wrap:wrap}.lab-stage.is-expanded{padding:6px}.lab-stage.is-expanded .lab-bar{margin-bottom:6px;justify-content:flex-end}.lab-stage.is-expanded .lab-preview-note{display:none}}
 </style>
 <script>
 const previews = document.querySelectorAll<HTMLElement>('[data-lab-preview]');
@@ -19,6 +31,37 @@ previews.forEach((container) => {
   const status = container.querySelector<HTMLElement>('.lab-preview-loading');
   if (!frame || !status) return;
   let ready = false;
+  const stage = container.querySelector<HTMLElement>('[data-lab-stage]');
+  const button = container.querySelector<HTMLButtonElement>('[data-lab-expand]');
+  if (stage && button) {
+    const setExpanded = (on: boolean) => {
+      if (on === stage.classList.contains('is-expanded')) return;
+      // Segura a altura da página para a leitura voltar ao mesmo ponto ao fechar.
+      container.style.minHeight = on ? `${container.offsetHeight}px` : '';
+      stage.classList.toggle('is-expanded', on);
+      document.documentElement.style.overflow = on ? 'hidden' : '';
+      if (!on) stage.removeAttribute('popover');
+      button.querySelector('span')!.textContent = on ? 'Fechar' : 'Ampliar painel';
+    };
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      if (stage.classList.contains('is-expanded')) {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else setExpanded(false);
+        return;
+      }
+      setExpanded(true);
+      try {
+        await stage.requestFullscreen();
+      } catch {
+        // Sem tela cheia (iPhone, por exemplo), o painel ocupa a janela pela camada superior do navegador.
+        stage.setAttribute('popover', 'manual');
+        stage.showPopover?.();
+      }
+    });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) setExpanded(false); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setExpanded(false); });
+  }
   const sendTheme = () => frame.contentWindow?.postMessage({type:'portfolio-lab-theme',theme:document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'}, '*');
   const observer = new MutationObserver(sendTheme);
   observer.observe(document.documentElement, {attributes:true,attributeFilter:['data-theme']});
@@ -27,7 +70,7 @@ previews.forEach((container) => {
     if (event.source !== frame.contentWindow || event.data?.type !== 'portfolio-lab-ready') return;
     const height = Number(event.data.height);
     if (!Number.isFinite(height) || height < 300 || height > 4000) return;
-    frame.style.height = `${Math.ceil(height) + 8}px`;
+    if (!stage?.classList.contains('is-expanded')) frame.style.height = `${Math.ceil(height) + 8}px`;
     if (!ready) {
       ready = true;
       status.hidden = true;
