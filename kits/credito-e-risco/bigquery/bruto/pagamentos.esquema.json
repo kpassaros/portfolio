@@ -1,0 +1,1 @@
+[{"name": "titulo", "type": "STRING"}, {"name": "pago_em", "type": "STRING"}, {"name": "valor_pago", "type": "STRING"}, {"name": "carga", "type": "STRING"}]

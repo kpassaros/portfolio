@@ -1,0 +1,1 @@
+[{"name": "codigo", "type": "STRING"}, {"name": "nome", "type": "STRING"}, {"name": "segmento", "type": "STRING"}, {"name": "regiao", "type": "STRING"}, {"name": "cliente_desde", "type": "STRING"}, {"name": "limite", "type": "STRING"}, {"name": "carga", "type": "STRING"}]
