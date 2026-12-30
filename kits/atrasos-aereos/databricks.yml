@@ -1,0 +1,53 @@
+# Publicação no Databricks: databricks bundle deploy && databricks bundle run atrasos_aereos
+bundle:
+  name: atrasos-aereos
+
+variables:
+  catalogo:
+    description: Catálogo do Unity Catalog em que o esquema será criado
+    default: workspace
+  esquema:
+    description: Esquema que recebe as tabelas bronze, prata e ouro
+    default: atrasos_aereos
+
+targets:
+  dev:
+    mode: development
+    default: true
+
+resources:
+  jobs:
+    atrasos_aereos:
+      name: atrasos-aereos
+      max_concurrent_runs: 1
+      environments:
+        - environment_key: padrao
+          spec:
+            environment_version: '4'
+            dependencies:
+              - nycflights13==0.0.3
+      tasks:
+        - task_key: bronze
+          environment_key: padrao
+          spark_python_task:
+            python_file: src/pipeline.py
+            parameters: ['--etapa', 'bronze', '--raiz', '${workspace.file_path}', '--catalogo', '${var.catalogo}', '--esquema', '${var.esquema}']
+        - task_key: prata
+          depends_on: [{ task_key: bronze }]
+          environment_key: padrao
+          spark_python_task:
+            python_file: src/pipeline.py
+            parameters: ['--etapa', 'prata', '--raiz', '${workspace.file_path}', '--catalogo', '${var.catalogo}', '--esquema', '${var.esquema}']
+        # Se uma regra bloqueante falhar, a tarefa falha e a camada ouro não é atualizada.
+        - task_key: qualidade
+          depends_on: [{ task_key: prata }]
+          environment_key: padrao
+          spark_python_task:
+            python_file: src/pipeline.py
+            parameters: ['--etapa', 'qualidade', '--raiz', '${workspace.file_path}', '--catalogo', '${var.catalogo}', '--esquema', '${var.esquema}']
+        - task_key: ouro
+          depends_on: [{ task_key: qualidade }]
+          environment_key: padrao
+          spark_python_task:
+            python_file: src/pipeline.py
+            parameters: ['--etapa', 'ouro', '--raiz', '${workspace.file_path}', '--catalogo', '${var.catalogo}', '--esquema', '${var.esquema}']

@@ -32,6 +32,7 @@ Campos de projeto: `kind: project`, `publishedAt`, `projectType`, `problem`, `ro
 - `technologies` descreve tecnologias realmente utilizadas, não ferramentas desejadas.
 
 - `demo` (opcional) aponta para `projects/SEU-SLUG/demo/index.html` ou `labs/SEU-SLUG/demo/index.html`. Não crie `index.html` direto em `public/labs/SEU-SLUG/`: ele substitui a página do case.
+- `demoNote` (opcional) troca o aviso acima da demonstração. Use só quando os dados não forem fictícios, e diga de onde vêm.
 
 Não adicionar `id`, `slug`, `repository`, `dataNature` ou `disclosure` como se fossem campos do schema atual. Metadados novos exigem decisão e atualização do contrato.
 
@@ -39,7 +40,7 @@ Não adicionar `id`, `slug`, `repository`, `dataNature` ou `disclosure` como se 
 
 Use imagens sem dados sensíveis. Capas 16:9 funcionam no card atual; preserve a proporção de capturas completas.
 
-Demonstrações locais rodam em um iframe isolado, sem rede. Painéis de BI podem reutilizar `public/projects/shared/dashboard.js`: basta criar `config.js` e `data.js`, como em `public/projects/operations-command-center/demo/`. Os gráficos (colunas, linhas, barras, cascata, mapa de calor, dispersão e distribuição) ficam em `public/projects/shared/charts.js`, e cada um já traz dica, teclado e tabela.
+Demonstrações locais rodam em um iframe isolado, sem rede. Painéis de BI podem reutilizar `public/projects/shared/dashboard.js`: basta criar `config.js` e `data.js`, como em `public/projects/operations-command-center/demo/`.
 
 O layout vigente renderiza `iframe` por URL externa e imagens por `fallback`. Para uma aplicação independente, a opção de menor acoplamento é usar capturas e botões externos. Um iframe precisa de revisão de permissões, comportamento de scroll e alternativa externa. O campo `fallback` de um iframe não cria sozinho uma detecção de falha no layout atual.
 

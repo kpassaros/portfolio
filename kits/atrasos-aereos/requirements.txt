@@ -1,0 +1,4 @@
+delta-spark==4.5.0
+nycflights13==0.0.3
+pyspark==4.3.0
+pytest==9.0.2

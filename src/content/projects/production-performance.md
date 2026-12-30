@@ -16,7 +16,6 @@ solution: Uma jornada com quatro leituras sobre os mesmos lotes, comparáveis po
 results:
   - Visões de volume, rendimento, perdas e lead time sobre os mesmos filtros
   - Rendimento calculado pela soma do produzido sobre a soma do planejado
-  - Dispersão dos 320 lotes para testar se demorar mais muda o rendimento
   - Acesso aos lotes por trás de cada indicador
   - Kit para Power BI com base, medidas DAX e tema
 architecture: [Base de lotes em CSV, Regras de rendimento e perda, Medidas por linha e produto, Painel interativo, Kit Power BI]

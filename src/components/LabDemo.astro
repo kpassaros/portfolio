@@ -1,13 +1,13 @@
 ---
-interface Props { src: string; title: string; fallback: string }
-const { src, title, fallback } = Astro.props;
+interface Props { src: string; title: string; fallback: string; note?: string }
+const { src, title, fallback, note = 'Demonstração com dados fictícios, sem conexão a ferramentas reais.' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 <div class="lab-preview" data-lab-preview>
-  <p class="lab-preview-note">Demonstração com dados fictícios, sem conexão a ferramentas reais.</p>
+  <p class="lab-preview-note">{note}</p>
   <p class="lab-preview-loading" role="status">Carregando a demonstração…</p>
   <iframe class="lab-preview-frame" src={`${base}${src}`} title={title} loading="lazy" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
-  <details class="lab-preview-fallback"><summary>Se a prévia não carregar, veja a estrutura aqui</summary><p>A demonstração roda no seu navegador sobre dados fictícios. O contexto, as decisões e os limites continuam disponíveis nesta página.</p><img src={`${base}${fallback}`} alt={`Prévia: ${title}`} loading="lazy"/></details>
+  <details class="lab-preview-fallback"><summary>Se a prévia não carregar, veja a estrutura aqui</summary><p>A demonstração roda no seu navegador. O contexto, as decisões e os limites continuam disponíveis nesta página.</p><img src={`${base}${fallback}`} alt={`Prévia: ${title}`} loading="lazy"/></details>
 </div>
 <style>
 .lab-preview{margin-top:24px}.lab-preview-note{margin:0 0 16px}.lab-preview-loading{margin:0 0 12px}.lab-preview-frame{display:block;width:100%;height:950px;border:1px solid var(--border,#52615c);border-radius:12px;background:transparent}.lab-preview-fallback{margin-top:20px;border:1px solid var(--border,#52615c);border-radius:10px;padding:16px}.lab-preview-fallback summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.lab-preview-fallback p{margin:16px 0}.lab-preview-fallback img{display:block;max-width:100%;height:auto}.lab-preview-fallback summary:focus-visible{outline:3px solid #65adf0;outline-offset:4px}@media(max-width:760px){.lab-preview-frame{height:1300px}}

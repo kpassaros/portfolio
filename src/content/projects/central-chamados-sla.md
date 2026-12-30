@@ -16,7 +16,6 @@ solution: Canal único com registro rastreável e um painel que separa três per
 results:
   - Demonstração com quatro visões e filtros por categoria, prioridade, status e unidade
   - Cumprimento de SLA calculado somente sobre chamados concluídos
-  - Distribuição do uso da meta, que mostra quem cumpre com folga e quem estoura por pouco
   - Visão de recorrência para separar atendimento de correção na causa
   - Base fictícia de 240 chamados disponível para reprodução
 architecture: [Canal único, Base de chamados, Categorias e metas de SLA, Indicadores, Painel interativo]

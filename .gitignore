@@ -17,6 +17,12 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Python, Spark local e Databricks
+__pycache__/
+.pytest_cache/
+.dados/
+.databricks/
+
 # Test and coverage output
 coverage/
 test-results/

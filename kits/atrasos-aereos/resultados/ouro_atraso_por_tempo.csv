@@ -1,0 +1,6 @@
+condicao_tempo,voos,pct_cancelados,pct_atrasados,pct_dos_atrasos
+1. visibilidade abaixo de 3 milhas,13138,8.5,35.0,5.8
+2. chuva,16755,7.2,39.7,8.5
+3. vento de 20 mph ou mais,17910,4.0,24.7,5.8
+"4. sem chuva, vento forte ou baixa visibilidade",287417,1.8,20.5,79.5
+sem leitura,1556,1.8,24.2,0.5

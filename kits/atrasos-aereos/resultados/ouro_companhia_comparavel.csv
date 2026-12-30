@@ -1,0 +1,12 @@
+companhia,nome,partidas,atrasados,pct_atrasados,pct_comparavel,pct_esperado,indice,posicao_bruta,posicao_ajustada
+EV,ExpressJet Airlines Inc.,51356,15991,31.1,99.8,21.3,1.46,1,1
+WN,Southwest Airlines Co.,12083,3352,27.7,100.0,20.9,1.33,2,2
+FL,AirTran Airways Corporation,3187,882,27.7,100.0,20.8,1.33,3,3
+B6,JetBlue Airways,54169,12711,23.5,94.3,19.3,1.19,5,4
+9E,Endeavor Air Inc.,17416,4563,26.2,100.0,22.1,1.18,4,5
+MQ,Envoy Air,25163,5481,21.8,100.0,21.1,1.03,7,6
+VX,Virgin America,5131,925,18.0,100.0,20.5,0.88,8,7
+UA,United Air Lines Inc.,57979,12655,21.8,99.5,25.9,0.85,6,8
+AA,American Airlines Inc.,32093,5270,16.4,100.0,20.2,0.81,10,9
+DL,Delta Air Lines Inc.,47761,8081,16.9,100.0,22.3,0.76,9,10
+US,US Airways Inc.,19873,2511,12.6,100.0,20.2,0.63,11,11
