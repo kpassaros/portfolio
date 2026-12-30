@@ -42,6 +42,10 @@ links:
 
 Cada item declara apenas de onde vem. O sentido inverso e o impacto são calculados, então não há uma segunda lista para manter. A cada alteração proposta no portfólio, um script recalcula os números em destaque e compara campos e tipos com a base. Se um campo novo não estiver documentado ou um valor não bater, a validação falha.
 
+## Do protótipo ao produto
+
+Este estudo de caso é o protótipo: testa o modelo do catálogo, a busca e a leitura de impacto sobre uma base fictícia. A aplicação final prevista é o Baldrame, onde cada projeto de dados poderá ter a própria documentação. Essa etapa ainda está em planejamento.
+
 ## Limites
 
 A base é fictícia e o catálogo cobre o kit reproduzível do CashFlow Intelligence, não todas as tabelas do painel publicado. A conferência garante números, campos e vínculos existentes; a clareza dos textos e a escolha dos vínculos ainda dependem de revisão humana. O estudo não mede adoção nem ganho de tempo.
