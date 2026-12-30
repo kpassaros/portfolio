@@ -13,6 +13,7 @@ technologies: [Notion, HTML, CSS, JavaScript, CSV]
 problem: Solicitações que chegam por vários canais dificultam priorizar, acompanhar prazos e perceber o que se repete.
 role: Mapeamento do processo, estruturação da base no Notion, definição de categorias e indicadores e desenho da experiência analítica.
 solution: Canal único com registro rastreável e um painel que separa três perguntas, onde está a demanda, o que cumpre o prazo e o que volta a acontecer.
+finalProduct: Central de chamados implantada na Flukka Pharma com o Notion, que reuniu em um canal único as solicitações que chegavam por WhatsApp e Teams.
 results:
   - Demonstração com quatro visões e filtros por categoria, prioridade, status e unidade
   - Cumprimento de SLA calculado somente sobre chamados concluídos

@@ -13,6 +13,7 @@ technologies: [JavaScript, HTML, CSS, JSON, CSV, Node.js, GitHub Actions]
 problem: Definições de campos e KPIs costumam ficar em arquivos soltos. Quem lê o painel não sabe como o número foi calculado, e quem altera uma regra não sabe quais indicadores ela afeta.
 role: Modelo do catálogo, redação das definições, mapeamento da linhagem, interface de consulta e conferência automática com a base.
 solution: Um catálogo único da base financeira do CashFlow Intelligence, com busca, fórmula, origem e impacto de cada item, conferido com os dados a cada alteração do portfólio.
+finalProduct: Prevista para o Baldrame, onde cada projeto de dados poderá ter a própria documentação. Ainda em planejamento.
 results:
   - 32 itens documentados, entre 6 KPIs, 5 regras, 14 campos e 7 tabelas
   - Linhagem navegável nos dois sentidos, da base bruta ao KPI
@@ -41,10 +42,6 @@ links:
 ## Documentação que não envelhece em silêncio
 
 Cada item declara apenas de onde vem. O sentido inverso e o impacto são calculados, então não há uma segunda lista para manter. A cada alteração proposta no portfólio, um script recalcula os números em destaque e compara campos e tipos com a base. Se um campo novo não estiver documentado ou um valor não bater, a validação falha.
-
-## Do protótipo ao produto
-
-Este estudo de caso é o protótipo: testa o modelo do catálogo, a busca e a leitura de impacto sobre uma base fictícia. A aplicação final prevista é o Baldrame, onde cada projeto de dados poderá ter a própria documentação. Essa etapa ainda está em planejamento.
 
 ## Limites
 

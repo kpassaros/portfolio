@@ -33,6 +33,8 @@ const projects = defineCollection({
     // Data em que o case entrou no portfólio, não a do lançamento do produto.
     publishedAt: z.coerce.date(),
     projectType: z.string(),
+    // Só para estudos de caso: o produto em que o protótipo virou, ou vai virar.
+    finalProduct: z.string().optional(),
     problem: z.string(),
     role: z.string(),
     solution: z.string(),

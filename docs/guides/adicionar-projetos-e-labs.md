@@ -24,6 +24,7 @@ Campos de projeto: `kind: project`, `publishedAt`, `projectType`, `problem`, `ro
 
 - `publish: true` inclui o case nas rotas e no catálogo.
 - `publishedAt` (AAAA-MM-DD) é o dia em que o case entrou no portfólio. Aparece no card e ordena o catálogo.
+- `status: Estudo de caso` marca um protótipo; qualquer outro status entra no filtro Projetos, a execução final. `finalProduct` (opcional) diz qual é a aplicação final do estudo.
 - `featured: true` o inclui nos destaques da Home; só marcar após decisão explícita.
 - `cover` e `embeds[].fallback` usam caminhos relativos a `public/`, sem `/` inicial.
 - `links[].url` é uma URL completa. `primary` escolhe a ênfase do botão.
