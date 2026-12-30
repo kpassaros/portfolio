@@ -67,6 +67,7 @@ A existência do código do formulário não comprova entrega de mensagens. O fl
 | **Central de Chamados & SLA** | Volume, prazo e recorrência de solicitações, com painel interativo | [Case](https://kpassaros.github.io/portfolio/projects/central-chamados-sla/) · [Base](kits/central-chamados-sla/) |
 | **Operations Command Center** | Capacidade de Tecnologia entre Run, Improve e Change | [Case](https://kpassaros.github.io/portfolio/projects/operations-command-center/) · [Kit Power BI](kits/operations-command-center/) |
 | **Production Performance Intelligence** | Volume, rendimento, perdas e lead time por linha e produto | [Case](https://kpassaros.github.io/portfolio/projects/production-performance/) · [Kit Power BI](kits/production-performance/) |
+| **Documentation Hub** | Catálogo pesquisável de campos, KPIs, regras e linhagem, conferido com a base a cada validação | [Case](https://kpassaros.github.io/portfolio/projects/documentation-hub/) · [Conferência](scripts/check-catalog.mjs) |
 
 Os **Labs** reúnem protótipos com limites explícitos: AI Enablement Hub, FutureViz Lab, HubSpot (dois), Medicator, OmniChat e Quick Access Hub. [Ver Labs](https://kpassaros.github.io/portfolio/labs/).
 
@@ -120,7 +121,7 @@ portfolio/
 │   ├── layouts/                # Estrutura compartilhada dos cases
 │   ├── pages/                  # Rotas Astro
 │   └── styles/                 # Identidade visual compartilhada
-├── scripts/audit.mjs            # Auditoria mínima de conteúdo
+├── scripts/                     # Auditoria de conteúdo e conferência do catálogo de dados
 ├── kits/                        # Bases fictícias e medidas para reproduzir os cases
 ├── archive/                     # Material histórico, fora do build
 ├── .claude/agents/              # Agentes de apoio: ux, designer, fullstack e coordenador
