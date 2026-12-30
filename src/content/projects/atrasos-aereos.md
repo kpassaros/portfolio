@@ -2,14 +2,14 @@
 kind: project
 title: Atrasos Aéreos
 projectType: Projeto de Dados & Engenharia
-summary: Um pipeline em SQL e PySpark sobre 336 mil voos reais, que mostra quando, com quem e em que condições os atrasos se acumulam.
+summary: Um pipeline em Databricks, com SQL e PySpark, sobre 336 mil voos reais, que mostra quando, com quem e em que condições os atrasos se acumulam.
 year: 2026
 publishedAt: 2026-12-30
 status: Estudo de caso
 featured: false
 publish: true
 cover: projects/atrasos-aereos/cover.webp
-technologies: [SQL, PySpark, Apache Spark, Delta Lake, Python, pytest, JavaScript]
+technologies: [Databricks, SQL, PySpark, Apache Spark, Unity Catalog, Delta Lake, Python, pytest, JavaScript]
 problem: O percentual de atrasos de uma companhia mistura desempenho com contexto. Quem voa mais no fim da tarde, nos meses cheios ou em um aeroporto congestionado parece pior, mesmo quando opera melhor que as outras nas mesmas condições.
 role: Escolha da base pública, modelagem em camadas, consultas SQL, regras de qualidade, testes, painel e análise.
 solution: Um pipeline bronze, prata e ouro que preserva a origem, separa cancelamento de atraso e bloqueia a publicação se uma regra de qualidade falhar. Na camada ouro, cada companhia é comparada com as demais no mesmo aeroporto, mês e hora.
@@ -17,9 +17,14 @@ results:
   - 336.776 voos tratados, sem nenhuma perda entre a fonte e a camada final
   - Dez regras de qualidade, seis delas capazes de interromper o pipeline
   - Consultas SQL abertas ao lado de cada resposta do painel
-  - Pacote com job de quatro etapas pronto para publicar no Databricks
+  - Pipeline executado no Databricks, com seis tabelas idênticas às da rodada local
 architecture: [CSV público, Bronze em Delta, Prata tipada, Regras de qualidade, Ouro com fato e dimensões, Painel]
 demo: projects/atrasos-aereos/demo/index.html
+embeds:
+  - type: image
+    title: Notebook no Databricks com as seis tabelas marcadas como igual, no catálogo workspace, com Spark 4.2.0 e 336.776 voos
+    fallback: projects/atrasos-aereos/databricks-conferencia.webp
+    caption: Conferência no Databricks em 30/12/2026. As seis tabelas saíram iguais às da execução em Spark local.
 demoNote: Dados públicos e reais, de voos que saíram de Nova York em 2013. O painel lê só os totais já calculados pelo pipeline.
 links:
   - label: Ver código e SQL
@@ -48,9 +53,11 @@ links:
 
 Os testes montam bases mínimas e rodam os mesmos arquivos SQL do pipeline. As taxas por hora, companhia, aeronave e clima também foram recalculadas em pandas, fora do Spark, com o mesmo resultado.
 
+Em 30/12/2026, o pipeline completo rodou no Databricks, em um workspace pessoal com Unity Catalog. O notebook compara as seis tabelas de resultado com as da execução em Spark local, e todas saíram iguais.
+
 ## Limites
 
-Os números desta página vêm de uma execução em Spark local com Delta Lake. O pacote para Databricks está no repositório, mas ainda não foi executado em um workspace.
+No Databricks, a execução foi pelo notebook, sob demanda. O repositório também traz um job de quatro etapas para agendamento, que ainda não foi executado.
 
 A base cobre só partidas de Nova York em 2013. As comparações mostram associação, não causa: rota, frota e tempo de solo não entram no índice das companhias.
 
