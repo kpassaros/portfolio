@@ -13,6 +13,7 @@ technologies: [Power BI, DAX, HTML, CSS, JavaScript, CSV]
 problem: Chamados, projetos e tarefas disputam a mesma capacidade sem uma leitura consolidada que ajude a priorizar.
 role: Arquitetura do modelo, definição de indicadores, experiência executiva e kit para reprodução no Power BI.
 solution: Painel organizado pelos pilares Run, Improve e Change, medido em horas de esforço, com risco, trabalho em andamento e fila na mesma tela.
+finalProduct: Central de demandas e desenvolvimentos da equipe, implantada na Flukka Pharma com o Notion. Hoje a mesma ideia continua no Baldrame.
 results:
   - Cinco visões, da leitura executiva à base analítica
   - Capacidade medida em horas, não apenas em quantidade de itens

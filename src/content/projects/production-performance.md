@@ -13,6 +13,7 @@ technologies: [Power BI, DAX, HTML, CSS, JavaScript, CSV]
 problem: Volume produzido, eficiência, perdas e lotes críticos costumam ficar em relatórios separados, o que dificulta enxergar a relação entre eles.
 role: Análise do processo, modelo demonstrativo, definição dos indicadores e arquitetura reproduzível no Power BI.
 solution: Uma jornada com quatro leituras sobre os mesmos lotes, comparáveis por linha, produto e mês, e um kit para reconstruir o modelo.
+finalProduct: Acompanhamento de OEE e de rendimento da produção farmacêutica, implantado na Flukka Pharma com Power BI, Fabric, Power Automate, Power Apps e Excel.
 results:
   - Visões de volume, rendimento, perdas e lead time sobre os mesmos filtros
   - Rendimento calculado pela soma do produzido sobre a soma do planejado
