@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atrasos Aéreos — painel</title>
+<link rel="stylesheet" href="../../shared/dashboard.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow">Voos reais · Nova York · 2013</p>
+  <h1>Atrasos Aéreos</h1>
+  <p class="note">Dados públicos do governo dos EUA. Atrasado é o voo que saiu 15 minutos ou mais depois do previsto.</p>
+  <div class="views" id="views" role="group" aria-label="Perguntas"></div>
+  <h2 id="question"></h2>
+  <p class="answer" id="answer" role="status"></p>
+  <div class="filters" id="filters"></div>
+  <section class="kpis" id="kpis" aria-label="Indicadores"></section>
+  <section class="panel chart-panel" aria-labelledby="chart-title">
+    <h2 id="chart-title"></h2>
+    <div class="legend" id="legend"></div>
+    <div id="chart"></div>
+    <p class="note" id="chart-note"></p>
+  </section>
+  <details><summary>Ver os números em tabela</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Tabela, com rolagem"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></details>
+  <details id="sql-box"><summary>Ver a consulta SQL desta resposta</summary><pre tabindex="0"><code id="sql"></code></pre></details>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="data.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>

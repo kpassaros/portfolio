@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { buildData, output } from './atrasos-aereos-demo.mjs';
 
 // Normaliza somente a leitura: aceita LF, CRLF e BOM UTF-8 sem alterar arquivos.
 const readText = (file) => fs.readFileSync(file, 'utf8')
@@ -72,6 +73,8 @@ for (const [slug, csv] of Object.entries(demoData)) {
   const embedded = readText(`public/projects/${slug}/demo/data.js`).match(/`([\s\S]*)`/)?.[1];
   if (embedded !== readText(`kits/${slug}/${csv}`).trim()) errors.push(`${slug}: data.js difere de kits/${slug}/${csv}`);
 }
+
+if (readText(output) !== buildData()) errors.push('atrasos-aereos: data.js difere do kit; rode node scripts/atrasos-aereos-demo.mjs');
 
 const labText = readText('src/content/labs/futureviz-lab.md');
 if (labText.includes('validatedCapabilities:')) {

@@ -1,0 +1,11 @@
+regra,severidade,linhas_afetadas,linhas_avaliadas,situacao
+A1 destino existe no cadastro de aeroportos,avisa,7602,336776,AVISO
+A2 matrícula informada existe no cadastro de aeronaves,avisa,50094,334264,AVISO
+C1 clima tem uma linha por aeroporto e hora,bloqueia,0,26115,OK
+C2 voo tem leitura de clima na hora programada,avisa,1556,336776,AVISO
+C3 vento dentro do limite físico,avisa,1,26115,AVISO
+V1 id do voo é único,bloqueia,0,336776,OK
+V2 nenhum voo se perde entre bronze e prata,bloqueia,0,336776,OK
+V3 voo que partiu tem atraso de partida,bloqueia,0,336776,OK
+V4 origem é um dos três aeroportos de Nova York,bloqueia,0,336776,OK
+V5 companhia existe no cadastro,bloqueia,0,336776,OK
