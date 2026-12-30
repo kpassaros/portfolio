@@ -1,0 +1,4 @@
+command: [gunicorn, 'app:app', -w, '1', --threads, '4']
+env:
+  - name: WAREHOUSE_ID
+    valueFrom: sql-warehouse
