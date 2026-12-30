@@ -68,6 +68,7 @@ A existência do código do formulário não comprova entrega de mensagens. O fl
 | **Central de Chamados & SLA** | Volume, prazo e recorrência de solicitações, com painel interativo | [Case](https://kpassaros.github.io/portfolio/projects/central-chamados-sla/) · [Base](kits/central-chamados-sla/) |
 | **Operations Command Center** | Capacidade de Tecnologia entre Run, Improve e Change | [Case](https://kpassaros.github.io/portfolio/projects/operations-command-center/) · [Kit Power BI](kits/operations-command-center/) |
 | **Production Performance Intelligence** | Volume, rendimento, perdas e lead time por linha e produto | [Case](https://kpassaros.github.io/portfolio/projects/production-performance/) · [Kit Power BI](kits/production-performance/) |
+| **Crédito e Risco** | Nota de risco por cliente, safras, previsão de recebimento e simulador de política de crédito | [Case](https://kpassaros.github.io/portfolio/projects/credito-e-risco/) · [Kit](kits/credito-e-risco/) |
 
 Os **Labs** reúnem protótipos com limites explícitos: AI Enablement Hub, FutureViz Lab, HubSpot (dois), Medicator, OmniChat e Quick Access Hub. [Ver Labs](https://kpassaros.github.io/portfolio/labs/).
 

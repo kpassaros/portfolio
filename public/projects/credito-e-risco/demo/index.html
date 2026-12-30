@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Crédito e Risco: demonstração</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <nav class="menu" aria-label="Telas"><p class="marca">Crédito<span> e risco</span></p><div id="menu"></div><p class="base">Dados fictícios <br>Base de 30/11/2026</p></nav>
+  <main id="main" tabindex="-1">
+    <header class="barra"><h1 id="titulo"></h1><p class="nota so-cel">Dados fictícios, base de 30/11/2026</p><div class="filtros" id="filtros"></div></header>
+    <div id="tela"></div>
+  </main>
+</div>
+<div class="veu" id="veu" hidden></div>
+<aside class="gaveta" id="gaveta" role="dialog" aria-modal="true" aria-labelledby="g-titulo" hidden></aside>
+<div id="dica" hidden></div>
+<script src="dados.js"></script>
+<script src="modelo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
