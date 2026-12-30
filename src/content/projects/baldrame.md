@@ -28,6 +28,10 @@ embeds:
     fallback: projects/baldrame/visao.webp
     caption: Visão geral. A situação do projeto e o próximo passo aparecem antes dos detalhes.
   - type: image
+    title: Previsão de término de um projeto fictício no Baldrame, com o gráfico de horas realizadas e planejadas
+    fallback: projects/baldrame/previsao.webp
+    caption: Previsão de término. O ritmo atual vira uma data, comparada com o prazo combinado.
+  - type: image
     title: Painel estratégico do Baldrame com a carga de trabalho por dia da semana
     fallback: projects/baldrame/painel.webp
     caption: Painel estratégico. A carga de cada dia comparada com a capacidade.
@@ -51,6 +55,10 @@ embeds:
     title: Visão geral do Baldrame no tema escuro, com a paisagem de Noronha à noite
     fallback: projects/baldrame/noite.webp
     caption: Versão noturna. A mesma tela no tema escuro, com a paisagem de Noronha.
+  - type: image
+    title: Três telas do Baldrame no celular, com painel, visão geral e gargalos
+    fallback: projects/baldrame/celular.webp
+    caption: No celular. As mesmas respostas em telas adaptadas.
 links: []
 ---
 
