@@ -4,7 +4,7 @@ title: Atrasos Aéreos
 projectType: Projeto de Dados & Engenharia
 summary: Um pipeline em SQL e PySpark sobre 336 mil voos reais, que mostra quando, com quem e em que condições os atrasos se acumulam.
 year: 2026
-publishedAt: 2026-12-28
+publishedAt: 2026-12-30
 status: Estudo de caso
 featured: false
 publish: true
